@@ -1,0 +1,52 @@
+/* Description Produit Caméléon (défi 3) : reprend les couleurs et la typographie de Relais (css/base.css) */
+
+.cam-tete { max-width: 1100px; margin: 0 auto; padding: 1.4rem 1.4rem .6rem; }
+.cam-retour { font-size: var(--t-1); color: var(--graphite); }
+.cam-tete h1 { margin: .6rem 0 .2rem; font-family: var(--serif); font-size: var(--t-5); }
+.cam-sous { color: var(--graphite); margin: 0; }
+
+.cam-grille {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 1.6rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.4rem 1.6rem;
+  align-items: start;
+}
+@media (max-width: 760px) { .cam-grille { grid-template-columns: 1fr; } }
+
+.cam-reglages { padding: 1.1rem 1.2rem; border: 1px solid var(--encre); border-radius: var(--r-2); background: var(--chaux-2); position: sticky; top: 1rem; }
+.cam-reglages h2 { font-size: var(--t-3); }
+.cam-champ { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; font-weight: 600; }
+.cam-champ select { min-height: 44px; padding: .4rem .5rem; border: 1px solid var(--encre); border-radius: var(--r-1); background: var(--chaux); font-weight: 400; }
+.cam-choix { margin: 0 0 1rem; padding: 0; border: 0; }
+.cam-choix legend { font-weight: 600; margin-bottom: .3rem; }
+.cam-choix label { display: flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .4rem; border-radius: var(--r-1); cursor: pointer; }
+.cam-choix label:has(input:checked) { background: var(--chaux); box-shadow: inset 3px 0 0 var(--signal); font-weight: 600; }
+.cam-choix input { accent-color: var(--signal); width: 1.1rem; height: 1.1rem; }
+.cam-moteur { margin: 0; font-size: var(--t-1); }
+.cam-moteur strong { font-family: var(--mono); font-weight: 400; }
+.cam-note { margin: .8rem 0 0; font-size: var(--t-0); color: var(--graphite); }
+
+.cam-fiche { padding: 1.4rem 1.6rem; border-radius: var(--r-2); background: #fff; box-shadow: var(--ombre); min-height: 20rem; }
+.cam-fiche h2 { font-family: var(--serif); font-size: var(--t-5); }
+.cam-fiche h3 { font-size: var(--t-3); margin-top: 1.2rem; }
+.cam-etiquette { margin: 0 0 .6rem; font-family: var(--mono); font-size: var(--t-0); color: var(--graphite); text-transform: uppercase; letter-spacing: .04em; }
+.cam-accroche { font-size: var(--t-3); }
+.cam-points { margin: 0; padding-left: 1.2rem; }
+.cam-points li { margin-bottom: .5rem; }
+.cam-avis, .cam-eco { margin-top: 1rem; padding-top: .4rem; border-top: 1px solid var(--filet); }
+.cam-vigilance { padding: .5rem .7rem; border-left: 3px solid var(--signal); background: var(--chaux-2); }
+.cam-attente { color: var(--graphite); font-style: italic; }
+.cam-ecouter { margin: 0 0 1rem; }
+
+/* Lecture épurée : moins de texte, plus d'air, plus grand */
+body[data-mode="lecture_epuree"] .cam-fiche { font-size: 1.2rem; line-height: 1.8; }
+body[data-mode="lecture_epuree"] .cam-points { list-style: none; padding: 0; }
+body[data-mode="lecture_epuree"] .cam-points li { padding: .6rem .8rem; margin-bottom: .6rem; background: var(--chaux-2); border-radius: var(--r-1); }
+body[data-mode="lecture_epuree"] .cam-etiquette { display: none; }
+
+.cam-brut { max-width: 1100px; margin: 0 auto 2rem; padding: 0 1.4rem; }
+.cam-brut summary { cursor: pointer; color: var(--graphite); }
+.cam-brut pre { overflow: auto; max-height: 24rem; padding: 1rem; background: var(--nuit); color: var(--chaux); border-radius: var(--r-2); font-size: var(--t-0); }

@@ -1,0 +1,564 @@
+/* =========================================================
+   RELAIS — l'assistant holographique
+   Un projecteur en bas à droite, l'hologramme (dessiné dans un canvas),
+   une bulle accrochée à sa tête et une petite barre de dialogue en bas.
+   Verre sombre et lumière cyan pour la projection ; le laiton et le
+   trait rouge du musée en accents. Tout s'écarte du cartel et des
+   sous-titres du Voyageur pour ne rien masquer d'important.
+   ========================================================= */
+
+:root {
+  --holo-cyan: 125, 232, 255;
+  --holo-texte: #eafcff;
+  --holo-doux: rgba(208, 242, 255, .76);
+  --holo-verre: rgba(7, 17, 31, .88);   /* verre sombre, sans flou d'arrière-plan : léger pour la 3D */
+  --holo-filet: rgba(125, 232, 255, .6);
+  --holo-laiton: #ecc880;
+  --holo-signal: #ff8a68;
+  --holo-l: 290px;            /* la zone où l'hologramme est projeté */
+  --holo-h: 420px;
+  --cartel-l: min(430px, calc(100vw - 1.8rem));
+}
+
+/* ---------- Le projecteur : afficher ou masquer l'assistant ---------- */
+.holo-projecteur {
+  position: fixed;
+  z-index: 36;                /* au-dessus de l'accueil : on peut l'appeler dès l'entrée */
+  right: .9rem;
+  bottom: calc(.9rem + var(--assistant-bas, 0px));
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 1px solid rgba(var(--holo-cyan), .7);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #1f4058 0%, #0c1a2a 58%, #060c15 100%);
+  color: #b7f3ff;
+  box-shadow: 0 0 0 3px rgba(6, 12, 21, .5), 0 0 16px rgba(80, 205, 255, .42), inset 0 0 12px rgba(80, 205, 255, .28), var(--ombre-forte);
+  cursor: pointer;
+  transition: box-shadow var(--duree), transform var(--duree) var(--courbe), background var(--duree);
+}
+.holo-projecteur[hidden] { display: none; }
+/* l'anneau de la lentille : il tourne pendant la projection, vite quand l'assistant travaille */
+.holo-projecteur::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(var(--holo-cyan), 0), rgba(var(--holo-cyan), .9) 18%, rgba(var(--holo-cyan), 0) 34%,
+    rgba(236, 200, 128, .75) 52%, rgba(var(--holo-cyan), 0) 68%, rgba(160, 135, 255, .75) 84%, rgba(var(--holo-cyan), 0));
+  -webkit-mask: radial-gradient(circle, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask: radial-gradient(circle, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  opacity: .5;
+  transition: opacity var(--duree);
+}
+.holo-lentille { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+.holo-lentille svg { filter: drop-shadow(0 0 3px rgba(var(--holo-cyan), .9)); }
+.holo-projecteur:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(6, 12, 21, .5), 0 0 26px rgba(80, 205, 255, .7), inset 0 0 14px rgba(80, 205, 255, .42), var(--ombre-forte);
+}
+.holo-projecteur:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.holo-projecteur[aria-expanded="true"] {
+  background: radial-gradient(circle at 50% 40%, #3a8db3 0%, #123049 55%, #07101b 100%);
+  color: #fff;
+}
+.holo-projecteur[aria-expanded="true"]::before { opacity: 1; animation: holo-tourne 6s linear infinite; }
+.holo-projecteur.travaille::before { opacity: 1; animation: holo-tourne 1.2s linear infinite; }
+@keyframes holo-tourne { to { transform: rotate(1turn); } }
+
+/* son nom, à côté, tant que l'hologramme est éteint */
+.holo-projecteur-texte {
+  position: absolute;
+  right: calc(100% + .55rem);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: .45rem .8rem;
+  border: 1px solid rgba(var(--holo-cyan), .55);
+  border-radius: 99px;
+  background: var(--holo-verre);
+  color: var(--holo-texte);
+  font: 600 .7rem/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(80, 205, 255, .25), var(--ombre);
+  transition: opacity var(--duree), transform var(--duree) var(--courbe), visibility var(--duree);
+}
+.holo-projecteur:hover .holo-projecteur-texte { border-color: rgb(var(--holo-cyan)); }
+.holo-projecteur[aria-expanded="true"] .holo-projecteur-texte { opacity: 0; visibility: hidden; transform: translate(8px, -50%); }
+
+/* une réponse est arrivée pendant que l'hologramme était éteint */
+.assistant-pastille {
+  position: absolute;
+  top: .1rem;
+  right: .1rem;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+  background: var(--holo-signal);
+  box-shadow: 0 0 0 2px #07101b, 0 0 8px var(--holo-signal);
+}
+
+/* ---------- L'hologramme ---------- */
+.holo-racine[hidden] { display: none; }
+.holo {
+  position: fixed;
+  z-index: 13;                /* sous les sous-titres (14) et le cartel (15) : il ne cache jamais leur texte */
+  right: .2rem;
+  bottom: var(--assistant-bas, 0px);
+  width: var(--holo-l);
+  height: var(--holo-h);
+  pointer-events: none;
+}
+body.accueil-ouvert .holo { z-index: 33; }
+.holo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* La cible du clic épouse le buste ; le reste de la zone laisse passer les clics vers la scène */
+.holo-cible {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 46% 46% 24% 24% / 30% 30% 14% 14%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.holo-racine[data-etat="apparition"] .holo-cible,
+.holo-racine[data-etat="disparition"] .holo-cible { pointer-events: none; }
+.holo-cible:focus-visible { outline: 2px solid rgb(var(--holo-cyan)); outline-offset: 4px; box-shadow: 0 0 22px rgba(80, 205, 255, .45); }
+
+/* « Cliquez pour me parler » : après l'apparition, au survol, au clavier */
+.holo-invite {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  transform: translate(-50%, 4px);
+  padding: .32rem .7rem;
+  border: 1px solid rgba(var(--holo-cyan), .55);
+  border-radius: 99px;
+  background: rgba(6, 14, 26, .82);
+  color: var(--holo-texte);
+  font: 600 .64rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(80, 205, 255, .3);
+  opacity: 0;
+  transition: opacity 300ms, transform 300ms var(--courbe);
+  pointer-events: none;
+}
+.holo-racine.invite[data-etat="disponible"] .holo-invite,
+.holo-racine[data-etat="disponible"] .holo-cible:hover .holo-invite,
+.holo-racine[data-etat="disponible"] .holo-cible:focus-visible .holo-invite { opacity: 1; transform: translate(-50%, 0); }
+.sur-tactile { display: none; }
+@media (hover: none) {
+  .sur-souris { display: none; }
+  .sur-tactile { display: inline; }
+}
+
+/* ---------- La bulle, accrochée à la tête ---------- */
+.holo-bulle {
+  position: fixed;
+  z-index: 34;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 1rem));
+  max-height: 60vh;
+  color: var(--holo-texte);
+  background: linear-gradient(180deg, rgba(var(--holo-cyan), .08), rgba(var(--holo-cyan), 0) 40%), var(--holo-verre);
+  border: 1px solid var(--holo-filet);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(var(--holo-cyan), .08), 0 0 20px rgba(80, 205, 255, .3), inset 0 0 22px rgba(80, 205, 255, .1), 0 18px 44px -20px rgba(0, 0, 0, .7);
+  font: var(--t-1)/1.55 var(--sans);
+}
+.holo-bulle[hidden] { display: none; }
+/* les trames de la projection, à peine visibles */
+.holo-bulle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(0deg, rgba(var(--holo-cyan), .035) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+/* des coins de visée en laiton */
+.holo-bulle::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background:
+    linear-gradient(var(--holo-laiton), var(--holo-laiton)) top left / 12px 1.5px,
+    linear-gradient(var(--holo-laiton), var(--holo-laiton)) top left / 1.5px 12px,
+    linear-gradient(var(--holo-laiton), var(--holo-laiton)) bottom right / 12px 1.5px,
+    linear-gradient(var(--holo-laiton), var(--holo-laiton)) bottom right / 1.5px 12px;
+  background-repeat: no-repeat;
+  opacity: .8;
+  pointer-events: none;
+}
+
+.holo-bulle-tete {
+  display: flex;
+  align-items: center;
+  gap: .1rem;
+  padding: .4rem .35rem .35rem .85rem;
+  border-bottom: 1px solid rgba(var(--holo-cyan), .18);
+}
+.holo-bulle-titre {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  font: 600 .68rem/1 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgb(var(--holo-cyan));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.holo-bulle-titre i {
+  flex: none;
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: rgb(var(--holo-cyan));
+  box-shadow: 0 0 8px rgb(var(--holo-cyan));
+  animation: holo-pouls 2.4s ease-in-out infinite;
+}
+.holo-racine[data-etat="reflexion"] .holo-bulle-titre i { background: var(--holo-laiton); box-shadow: 0 0 8px var(--holo-laiton); animation-duration: .8s; }
+@keyframes holo-pouls { 50% { opacity: .35; } }
+.holo-bulle-nav { display: flex; align-items: center; }
+.holo-bulle-nav[hidden] { display: none; }
+.holo-position {
+  min-width: 3.4em;
+  text-align: center;
+  font: 500 .7rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--holo-doux);
+}
+.holo-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--holo-texte);
+  cursor: pointer;
+  transition: background var(--duree), color var(--duree), box-shadow var(--duree);
+}
+.holo-icone:hover:not(:disabled) { background: rgba(var(--holo-cyan), .15); color: #fff; box-shadow: 0 0 10px rgba(var(--holo-cyan), .35); }
+.holo-icone:disabled { opacity: .3; cursor: default; }
+.holo-icone:focus-visible { outline: 2px solid rgb(var(--holo-cyan)); outline-offset: -2px; }
+
+/* Le contenu défile : une longue réponse ne déforme jamais la bulle */
+.holo-bulle-corps {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .7rem .95rem .65rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--holo-cyan), .45) transparent;
+}
+.holo-bulle-corps:focus-visible { outline: 2px solid rgba(var(--holo-cyan), .8); outline-offset: -3px; border-radius: 8px; }
+.holo-msg { margin: 0 0 .7rem; }
+.holo-msg:last-child { margin-bottom: 0; }
+
+.de-visiteur {
+  display: flex;
+  gap: .55rem;
+  align-items: baseline;
+  padding: .05rem 0 .05rem .6rem;
+  border-left: 2px solid var(--holo-laiton);
+  color: var(--holo-doux);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.holo-qui {
+  flex: none;
+  font: 600 .62rem/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--holo-laiton);
+}
+.holo-texte { overflow-wrap: anywhere; }
+.holo-texte p { margin: 0 0 .5em; }
+.holo-texte p:last-child { margin-bottom: 0; }
+.holo-texte ul { margin: .15em 0 .55em; padding-left: 1.05rem; list-style: none; }
+.holo-texte ul:last-child { margin-bottom: 0; }
+.holo-texte li { position: relative; margin-bottom: .22em; }
+.holo-texte li::before {
+  content: "";
+  position: absolute;
+  left: -.85rem;
+  top: .6em;
+  width: .34rem;
+  height: .34rem;
+  border-radius: 50%;
+  background: rgb(var(--holo-cyan));
+  box-shadow: 0 0 6px rgb(var(--holo-cyan));
+}
+.holo-texte strong { color: #fff; font-weight: 650; text-shadow: 0 0 10px rgba(var(--holo-cyan), .45); }
+.holo-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0 0 .3rem;
+  font: 600 .62rem/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.holo-action::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.holo-action.ok { color: #8ff0b8; }
+.holo-action.echec { color: var(--holo-signal); }
+
+/* les propositions cliquables */
+.assistant-choix { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.assistant-puce {
+  min-height: 2.1rem;
+  padding: .35rem .8rem;
+  border: 1px solid rgba(var(--holo-cyan), .55);
+  border-radius: 99px;
+  background: rgba(var(--holo-cyan), .07);
+  color: var(--holo-texte);
+  font: 500 .8125rem/1.3 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duree), box-shadow var(--duree), border-color var(--duree);
+}
+.assistant-puce:hover { background: rgba(var(--holo-cyan), .2); border-color: rgb(var(--holo-cyan)); box-shadow: 0 0 12px rgba(var(--holo-cyan), .4); }
+.assistant-puce:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* il réfléchit, il agit */
+.holo-reflexion { display: flex; align-items: center; gap: .6rem; margin: .6rem 0 0; color: var(--holo-doux); font: .75rem/1.3 var(--mono); letter-spacing: .04em; }
+.holo-points { display: inline-flex; gap: .28rem; }
+.holo-points i {
+  width: .4rem;
+  height: .4rem;
+  border-radius: 50%;
+  background: rgb(var(--holo-cyan));
+  box-shadow: 0 0 6px rgb(var(--holo-cyan));
+  animation: holo-point 1.1s infinite ease-in-out;
+}
+.holo-points i:nth-child(2) { animation-delay: .15s; }
+.holo-points i:nth-child(3) { animation-delay: .3s; }
+@keyframes holo-point { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1.15); } }
+
+.holo-bulle-mode {
+  margin: 0;
+  padding: .32rem .95rem .45rem;
+  border-top: 1px solid rgba(var(--holo-cyan), .12);
+  font: .64rem/1.3 var(--mono);
+  letter-spacing: .06em;
+  color: rgba(208, 242, 255, .66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bulle compacte, quand la place manque (téléphone, cartel ouvert) */
+.holo-bulle.etroite .holo-bulle-titre span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.holo-bulle.basse .holo-bulle-mode { display: none; }
+.holo-bulle.basse .holo-bulle-tete { padding-top: .15rem; padding-bottom: .15rem; }
+.holo-bulle.basse .holo-bulle-corps { padding-top: .45rem; padding-bottom: .45rem; }
+
+/* le trait de lumière qui relie la bulle à la tête */
+.holo-bulle-queue { position: absolute; pointer-events: none; }
+.holo-bulle-queue::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgb(var(--holo-cyan)), 0 0 2px #fff;
+}
+.holo-bulle[data-mode="cote"] .holo-bulle-queue {
+  top: var(--queue, 50%);
+  right: -17px;
+  width: 16px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--holo-filet), rgb(var(--holo-cyan)));
+  box-shadow: 0 0 6px rgba(var(--holo-cyan), .8);
+}
+.holo-bulle[data-mode="cote"] .holo-bulle-queue::after { right: -3px; top: -2.25px; }
+.holo-bulle[data-mode="dessus"] .holo-bulle-queue {
+  left: var(--queue, 50%);
+  bottom: -15px;
+  width: 1.5px;
+  height: 14px;
+  background: linear-gradient(180deg, var(--holo-filet), rgb(var(--holo-cyan)));
+  box-shadow: 0 0 6px rgba(var(--holo-cyan), .8);
+}
+.holo-bulle[data-mode="dessus"] .holo-bulle-queue::after { left: -2.25px; bottom: -3px; }
+
+/* La bulle se matérialise depuis la tête, puis chaque bloc arrive à son tour */
+.holo-bulle.entre { animation: holo-bulle-entre 480ms var(--courbe) backwards; }
+.holo-bulle[data-mode="cote"].entre { transform-origin: 100% var(--queue, 50%); }
+.holo-bulle[data-mode="dessus"].entre { transform-origin: var(--queue, 50%) 100%; }
+@keyframes holo-bulle-entre {
+  0% { opacity: 0; transform: scale(.94); filter: blur(6px) brightness(1.9); clip-path: inset(46% 0 46% 0 round 14px); }
+  55% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1.3); clip-path: inset(0 0 0 0 round 14px); }
+  100% { opacity: 1; filter: brightness(1); clip-path: inset(-60px -60px -60px -60px round 14px); }
+}
+.holo-bulle.sort { animation: holo-bulle-sort 260ms ease-in forwards; }
+@keyframes holo-bulle-sort { to { opacity: 0; transform: scale(.97); filter: blur(5px) brightness(1.7); } }
+
+.de-visiteur.holo-entre,
+.de-assistant.holo-entre .holo-action,
+.de-assistant.holo-entre .holo-texte > *,
+.assistant-choix.holo-entre .assistant-puce { animation: holo-bloc-entre 420ms var(--courbe) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.assistant-choix.holo-entre .assistant-puce { animation-delay: calc(180ms + var(--i, 0) * 45ms); }
+@keyframes holo-bloc-entre { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } }
+
+/* ---------- La barre de dialogue ---------- */
+.holo-barre {
+  position: fixed;
+  z-index: 35;
+  left: 8.2rem;               /* entre la minicarte… */
+  right: 5.4rem;              /* …et le projecteur */
+  bottom: .9rem;
+  max-width: 680px;
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: .35rem;
+  padding: .38rem .38rem .38rem .85rem;
+  border: 1px solid rgba(var(--holo-cyan), .85);
+  border-radius: 1.6rem;
+  background: rgba(6, 15, 28, .86);
+  box-shadow: 0 0 0 1px rgba(var(--holo-cyan), .18), 0 0 14px rgba(80, 210, 255, .55), 0 0 40px rgba(80, 210, 255, .22), inset 0 0 14px rgba(80, 210, 255, .2);
+  transition: box-shadow var(--duree), border-color var(--duree);
+}
+.holo-barre[hidden] { display: none; }
+.holo-barre:focus-within {
+  border-color: #c9f6ff;
+  box-shadow: 0 0 0 1px rgba(var(--holo-cyan), .35), 0 0 18px rgba(80, 210, 255, .75), 0 0 54px rgba(80, 210, 255, .3), inset 0 0 16px rgba(80, 210, 255, .28);
+}
+.holo-barre.entre { animation: holo-barre-entre 440ms var(--courbe) backwards; }
+@keyframes holo-barre-entre {
+  0% { opacity: 0; transform: scaleX(.3); filter: brightness(2.4) blur(3px); }
+  60% { opacity: 1; transform: scaleX(1.01); filter: brightness(1.4) blur(0); }
+}
+.holo-barre-icone { flex: none; align-self: center; display: grid; color: rgb(var(--holo-cyan)); filter: drop-shadow(0 0 4px rgba(var(--holo-cyan), .9)); }
+.holo-barre textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.6rem;
+  max-height: 120px;
+  padding: .6rem .2rem;
+  border: 0;
+  background: transparent;
+  color: var(--holo-texte);
+  font: var(--t-2)/1.35 var(--sans);   /* 16 px : pas de zoom automatique sur iPhone */
+  resize: none;
+  outline: none;                       /* le contour lumineux de la barre montre le focus */
+  caret-color: rgb(var(--holo-cyan));
+}
+.holo-barre textarea::placeholder { color: rgba(200, 238, 255, .64); }
+.holo-envoyer {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid rgba(var(--holo-cyan), .8);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(var(--holo-cyan), .35), rgba(var(--holo-cyan), .08) 70%);
+  color: #effdff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(var(--holo-cyan), .45), inset 0 0 8px rgba(var(--holo-cyan), .35);
+  transition: transform var(--duree) var(--courbe), box-shadow var(--duree), opacity var(--duree);
+}
+.holo-envoyer svg { filter: drop-shadow(0 0 3px rgb(var(--holo-cyan))); }
+.holo-envoyer:hover:not(:disabled) { transform: scale(1.06); box-shadow: 0 0 18px rgba(var(--holo-cyan), .75), inset 0 0 10px rgba(var(--holo-cyan), .5); }
+.holo-envoyer:disabled { opacity: .4; cursor: default; }
+.holo-envoyer:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.holo-barre-fermer { width: 2.2rem; height: 2.6rem; color: var(--holo-doux); }
+
+/* ---------- Ne rien masquer d'important ---------- */
+/* La barre ouverte : les sous-titres du Voyageur montent au-dessus d'elle */
+body.assistant-barre .guide { bottom: 5.4rem; }
+body.mode-texte.assistant-barre .ia-activite { bottom: 5.4rem; }
+
+/* Tablette */
+@media (min-width: 721px) and (max-width: 899px) {
+  :root { --holo-l: 190px; --holo-h: 300px; }
+}
+/* L'hologramme à droite : les sous-titres se centrent dans l'espace qui reste */
+@media (min-width: 900px) {
+  body.assistant-present:not(.panneau-ouvert) .guide { left: calc(50% - 4.2rem); width: min(680px, calc(100vw - 27rem)); }
+}
+@media (min-width: 721px) and (max-width: 899px) {
+  body.assistant-present:not(.panneau-ouvert) .guide { left: calc(50% - 2rem); width: calc(100vw - 22rem); }
+}
+/* Cartel ouvert à droite : l'assistant passe à sa gauche */
+@media (min-width: 721px) {
+  body.panneau-ouvert .holo { right: calc(var(--cartel-l) + 1.2rem); }
+  body.panneau-ouvert .holo-projecteur { right: calc(var(--cartel-l) + 1.8rem); }
+  body.panneau-ouvert .holo-barre { right: calc(var(--cartel-l) + 5.9rem); }
+}
+/* …et si la place manque à côté du cartel, la barre prend toute la largeur libre ; le projecteur monte au-dessus */
+@media (min-width: 721px) and (max-width: 1099px) {
+  body.panneau-ouvert .holo-barre { left: .9rem; right: calc(var(--cartel-l) + 1.8rem); max-width: none; margin: 0; }
+}
+/* Écran bas (téléphone à l'horizontale) : un hologramme plus petit */
+@media (max-height: 560px) {
+  :root { --holo-l: 170px; --holo-h: 250px; }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 720px) {
+  :root { --holo-l: 180px; --holo-h: 280px; }
+  .holo { right: 0; }
+  .holo-projecteur { right: .6rem; bottom: calc(.6rem + var(--assistant-bas, 0px)); width: 3.3rem; height: 3.3rem; }
+  .holo-projecteur-texte { display: none; }
+  .holo-barre { left: .5rem; right: 4.4rem; bottom: .6rem; max-width: none; margin: 0; padding-left: .7rem; }
+  .holo-barre-icone { display: none; }
+  .holo-bulle { font-size: var(--t-1); }
+  .ia-activite { right: 4.6rem; }
+  body.assistant-barre:not(.panneau-ouvert) .ia-activite { bottom: 4.7rem; }
+  /* Cartel ouvert en bas : l'hologramme se fait petit, en haut à droite ; la barre se pose sur le cartel */
+  body.panneau-ouvert .holo { top: 3.3rem; right: 3.9rem; bottom: auto; width: 84px; height: 112px; }
+  body.panneau-ouvert .holo-projecteur { bottom: auto; top: 3.7rem; }
+  body.panneau-ouvert .holo-barre { right: .5rem; }
+}
+
+/* ---------- Réglages du musée ---------- */
+html.contraste .holo-bulle,
+html.contraste .holo-barre,
+html.contraste .holo-invite,
+html.contraste .holo-projecteur-texte { background: #000; border-color: #fff; }
+html.contraste .holo-bulle::before { display: none; }
+html.contraste .de-visiteur,
+html.contraste .holo-position,
+html.contraste .holo-bulle-mode,
+html.contraste .holo-reflexion { color: #fff; }
+html.contraste .holo-barre textarea::placeholder { color: #d6d6d6; }
+html.contraste .assistant-puce { border-color: #fff; background: #000; }
+
+/* Animations réduites (réglage du musée ou du système) : l'hologramme s'allume et s'éteint sans voyage */
+html.calme .holo-bulle.entre,
+html.calme .holo-bulle.sort,
+html.calme .holo-barre.entre,
+html.calme .holo-entre,
+html.calme .holo-entre *,
+html.calme .holo-points i,
+html.calme .holo-bulle-titre i,
+html.calme .holo-projecteur::before { animation: none !important; }
+html.calme .holo-invite,
+html.calme .holo-projecteur-texte { transition: none; }
+
+@media print { .holo-racine, .holo-projecteur { display: none !important; } }

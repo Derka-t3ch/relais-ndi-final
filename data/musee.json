@@ -1,0 +1,131 @@
+{
+  "_lisezmoi": "Structure du musée : identité, horizons, pôles, salles (avec la question de chaque salle), rangs, jalons et étapes du guide. Les textes se modifient ici sans toucher au code.",
+
+  "identite": {
+    "nom": "Relais",
+    "titre": "Relais · Musée des réussites humaines 2006 → 2046",
+    "devise": "Ce qui est transmis ne se perd pas.",
+    "voyageur": "Le Voyageur",
+    "accueil": [
+      "Je viens de 2046. Ce que je sais s'efface un peu plus chaque jour.",
+      "J'ai bâti ce musée pour vous le transmettre avant de le perdre : quarante et une réussites de l'humanité, de 2006 à 2046.",
+      "Chaque savoir que vous recevez ne sera plus perdu. Ensuite, ce sera à vous de passer le témoin."
+    ]
+  },
+
+  "horizons": [
+    { "id": 1, "nom": "Horizon I", "periode": "2006–2026", "debut": 2006, "fin": 2026, "sous": "Les fondations" },
+    { "id": 2, "nom": "Horizon II", "periode": "2027–2046", "debut": 2027, "fin": 2046, "sous": "Les prolongements" }
+  ],
+
+  "poles": [
+    { "id": "sciences", "nom": "Sciences", "desc": "Comprendre le vivant, l'Univers et la planète." },
+    { "id": "humain", "nom": "Humain", "desc": "Apprendre, protéger la dignité, agir ensemble." },
+    { "id": "philosophie", "nom": "Philosophie", "desc": "Se demander ce qui mérite d'être transmis." }
+  ],
+
+  "lieux": {
+    "parvis": { "nom": "Parvis", "desc": "L'entrée du musée." },
+    "hall": { "nom": "Hall", "desc": "Accueil, plan et message du Voyageur." },
+    "nef": { "nom": "Nef du Temps", "desc": "Une frise de 2006 à 2046 inscrite dans le sol : chaque année est un pas." }
+  },
+
+  "salles": [
+    {
+      "id": "vivant", "pole": "sciences", "numero": 1, "nom": "Le Vivant", "sous": "Santé et biologie", "accent": "#3F6B50",
+      "question": "Comment avons-nous appris à soigner le vivant ?",
+      "intro": "Couper l'ADN, lire la forme des protéines, apprendre au corps à se défendre : en vingt ans, la biologie devient une technique de soin, puis un bien partagé.",
+      "guide": "Première salle. En 2012, deux chercheuses apprennent à couper l'ADN au bon endroit. Presque tout ce que vous voyez ici en découle, jusqu'aux greffes de 2040.",
+      "quiz": { "question": "Combien d'années séparent la publication de CRISPR-Cas9 du premier traitement autorisé ?", "choix": ["4 ans", "11 ans", "25 ans"], "bonne": 1, "indice": "crispr" }
+    },
+    {
+      "id": "cosmos", "pole": "sciences", "numero": 2, "nom": "Le Cosmos", "sous": "Espace et physique", "accent": "#26375F",
+      "question": "Jusqu'où avons-nous appris à voir ?",
+      "intro": "Entendre les ondes de l'espace-temps, voir les premières galaxies, retourner autour de la Lune : l'Univers devient un laboratoire que l'on explore à plusieurs nations.",
+      "guide": "Ici, la nuit. Le miroir doré de James-Webb voit la lumière la plus ancienne de l'Univers. Retenez une chose : ces instruments mettent plus longtemps à naître qu'une carrière.",
+      "quiz": { "question": "Qu'ont capté les détecteurs LIGO le 14 septembre 2015 ?", "choix": ["La fusion de deux trous noirs", "Le signal d'une planète habitable", "La première lumière du Big Bang"], "bonne": 0, "indice": "ondes" }
+    },
+    {
+      "id": "planete", "pole": "sciences", "numero": 3, "nom": "La Planète", "sous": "Climat, énergie, biodiversité", "accent": "#8E4B22",
+      "question": "Comment avons-nous appris à réparer ?",
+      "intro": "Un accord climatique universel, une énergie solaire devenue la moins chère, un océan protégé : la planète montre qu'un dommage global peut se réparer quand on agit ensemble.",
+      "guide": "La couche d'ozone se répare. C'est la preuve que j'aurais voulu ne jamais oublier : quand la science alerte et que les pays agissent ensemble, la planète guérit.",
+      "quiz": { "question": "Quel traité a permis à la couche d'ozone de se reconstituer ?", "choix": ["L'Accord de Paris", "Le traité sur la haute mer", "Le Protocole de Montréal"], "bonne": 2, "indice": "ozone" }
+    },
+    {
+      "id": "savoirs", "pole": "humain", "numero": 4, "nom": "Les Savoirs", "sous": "Éducation, culture, patrimoine", "accent": "#6B4A30",
+      "question": "Qui a le droit d'apprendre ?",
+      "intro": "Des livres enfin lisibles par les personnes aveugles, une jeune fille qui défend l'école, une cathédrale reconstruite par la transmission des gestes : le savoir ne vaut que partagé.",
+      "guide": "Deuxième aile : l'Humain. Ce traité de 2013 ouvre les livres aux personnes aveugles. C'est aussi pour cela que ce musée se visite au clavier, à la voix ou en texte seul.",
+      "quiz": { "question": "Que facilite le traité de Marrakech (2013) ?", "choix": ["La gratuité des universités", "L'accès aux livres pour les personnes aveugles ou malvoyantes", "La protection des monuments historiques"], "bonne": 1, "indice": "marrakech" }
+    },
+    {
+      "id": "dignite", "pole": "humain", "numero": 5, "nom": "La Dignité", "sous": "Droits et inclusion", "accent": "#94504A",
+      "question": "Qui comptons-nous parmi les nôtres ?",
+      "intro": "Droits des personnes handicapées, droit à l'eau, enfants qui survivent, existence légale pour chacun : chaque droit nommé devient un point d'appui.",
+      "guide": "Cette convention date de 2006, l'année où commence ce musée. Chaque petite lumière au plafond est une personne. Aucune ne doit rester dans l'ombre.",
+      "quiz": { "question": "Que reconnaît l'ONU comme un droit humain le 28 juillet 2010 ?", "choix": ["L'eau potable et l'assainissement", "L'accès à Internet", "Le logement gratuit"], "bonne": 0, "indice": "eau" }
+    },
+    {
+      "id": "ensemble", "pole": "humain", "numero": 6, "nom": "Ensemble", "sous": "Coopération et solidarité", "accent": "#8A6118",
+      "question": "Avec qui agir ?",
+      "intro": "Une mine, une grotte, une pandémie, une station spatiale : aucune de ces réussites n'est l'œuvre d'un seul pays ni d'une seule personne.",
+      "guide": "Trente-trois mineurs, soixante-neuf jours sous terre, des équipes de plusieurs pays pour les remonter. Et en 2046, ce sont les voisins qui se relaient. Aucune réussite n'émerge seule.",
+      "quiz": { "question": "Combien de jours les 33 mineurs chiliens restent-ils sous terre ?", "choix": ["17 jours", "120 jours", "69 jours"], "bonne": 2, "indice": "mineurs" }
+    },
+    {
+      "id": "agora", "pole": "philosophie", "numero": 7, "nom": "L'Agora", "sous": "Ce qui mérite d'être transmis", "accent": "#3D3552",
+      "question": "Qu'est-ce qu'un progrès ?",
+      "intro": "Des droits pour un fleuve, une voix pour les générations à naître, des limites pour les machines et pour la lecture des pensées : ici, on ne transmet pas des faits, mais des questions.",
+      "guide": "Nous voici au bout du temps. Dans cette salle, il n'y a pas de bonne réponse. Seulement la question de ce que vous choisirez de transmettre.",
+      "quiz": { "question": "Si vous ne deviez transmettre qu'une idée de cette salle, laquelle choisiriez-vous ?", "ouverte": true }
+    }
+  ],
+
+  "rangs": [
+    { "n": 0, "nom": "Au seuil" },
+    { "n": 1, "nom": "Première lueur" },
+    { "n": 8, "nom": "Copiste" },
+    { "n": 16, "nom": "Archiviste" },
+    { "n": 26, "nom": "Mémoire vive" },
+    { "n": 41, "nom": "Relais" }
+  ],
+
+  "jalons": [
+    { "id": "premier", "nom": "Premier relais", "desc": "Recevoir un premier savoir.", "type": "nb", "n": 1 },
+    { "id": "rives", "nom": "Les deux rives", "desc": "Dans une même salle, recevoir un savoir de chaque horizon, de part et d'autre du seuil 2026.", "type": "rives" },
+    { "id": "sciences", "nom": "Fil des Sciences", "desc": "Sceller les trois salles du pôle Sciences.", "type": "sceaux", "salles": ["vivant", "cosmos", "planete"] },
+    { "id": "humain", "nom": "Fil de l'Humain", "desc": "Sceller les trois salles du pôle Humain.", "type": "sceaux", "salles": ["savoirs", "dignite", "ensemble"] },
+    { "id": "cles", "nom": "Les sept clés", "desc": "Recevoir les sept pièces maîtresses, une par salle.", "type": "cles" },
+    { "id": "echos", "nom": "Résonances", "desc": "Suivre trois échos d'une œuvre à une autre.", "type": "echos", "n": 3 },
+    { "id": "horizon1", "nom": "Les fondations", "desc": "Recevoir les 21 savoirs de 2006–2026.", "type": "horizon", "h": 1 },
+    { "id": "horizon2", "nom": "Les prolongements", "desc": "Recevoir les 20 savoirs de 2027–2046.", "type": "horizon", "h": 2 },
+    { "id": "agora", "nom": "La question ouverte", "desc": "Répondre à la question de l'Agora.", "type": "sceaux", "salles": ["agora"] },
+    { "id": "onze", "nom": "Les Onze", "desc": "Authentifier onze savoirs en démasquant les bluffs du Voyageur : l'équipe est au complet.", "type": "authentifies", "n": 11 },
+    { "id": "coffre", "nom": "Le coffre du Bellagio", "desc": "Réussir un coup avec mise au pupitre d'une salle.", "type": "coup" },
+    { "id": "flambeur", "nom": "High Roller", "desc": "Atteindre un solde de 33 jetons de casse.", "type": "jetons", "n": 33 },
+    { "id": "temoin", "nom": "Passer le témoin", "desc": "Graver votre propre transmission sur le socle central de l'Agora.", "type": "final" }
+  ],
+
+  "guide": [
+    { "titre": "Le retour", "cible": { "lieu": "hall" },
+      "texte": "Bienvenue au Relais. Je viens de 2046 et ma mémoire se défait. Ce musée est ce que j'ai pu construire avant d'oublier. Le fil de laiton, au sol, relie toutes les salles : suivez-le, ou promenez-vous librement." },
+    { "titre": "Plâtre et bronze", "cible": { "lieu": "hall" },
+      "texte": "Regardez les œuvres : tant qu'un savoir ne vous a pas été transmis, il reste en plâtre, fragile. Ouvrez son cartel puis choisissez « Recevoir ce savoir » : il passe en bronze, il est à vous, et votre carnet le garde." },
+    { "titre": "Le Vivant", "cible": { "oeuvre": "crispr" }, "salle": "vivant" },
+    { "titre": "La question du Voyageur", "cible": { "pupitre": "vivant" },
+      "texte": "Avant de quitter une salle, passez au pupitre près de la sortie. Si vous savez répondre à ma question, la salle est scellée : ce savoir-là ne s'effacera plus." },
+    { "titre": "Le Cosmos", "cible": { "oeuvre": "jwst" }, "salle": "cosmos" },
+    { "titre": "La Planète", "cible": { "oeuvre": "ozone" }, "salle": "planete" },
+    { "titre": "Au-delà de 2046", "cible": { "lieu": "carrefour" },
+      "texte": "Vous êtes au nord de la Nef, au-delà de 2046 sur la frise : je n'ai rien vu après. En face commence l'aile Humain." },
+    { "titre": "Les Savoirs", "cible": { "oeuvre": "marrakech" }, "salle": "savoirs" },
+    { "titre": "La Dignité", "cible": { "oeuvre": "crpd" }, "salle": "dignite" },
+    { "titre": "Ensemble", "cible": { "oeuvre": "entraide" }, "salle": "ensemble" },
+    { "titre": "La Nef du Temps", "cible": { "lieu": "nef" },
+      "texte": "Voici la Nef du Temps : chaque pas est une année, de 2006 sous vos pieds jusqu'à 2046 là-bas. Les points de lumière au sol sont les savoirs que vous avez déjà reçus. L'arche de laiton marque le seuil entre 2026 et 2027." },
+    { "titre": "L'Agora", "cible": { "oeuvre": "generations" }, "salle": "agora" },
+    { "titre": "Passer le témoin", "cible": { "lieu": "agora-centre" },
+      "texte": "Le socle du centre est vide : il attend votre transmission. Ouvrez votre carnet, choisissez trois savoirs et écrivez un message pour 2046. À votre tour de passer le témoin." }
+  ]
+}

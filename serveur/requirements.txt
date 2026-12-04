@@ -1,0 +1,4 @@
+# Facultatif. Sans ce paquet, le site et le serveur MCP fonctionnent (bibliothèque standard),
+# et l'assistant du site comprend seul les demandes courantes.
+# Avec lui et une clé (ANTHROPIC_API_KEY), l'assistant confie la conversation à Claude.
+anthropic

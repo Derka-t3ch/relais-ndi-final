@@ -1,0 +1,679 @@
+{
+  "_lisezmoi": "Les 41 œuvres du musée, dans l'ordre du parcours (salle par salle, puis par année). Champs : id, salle, annee, titre, chapo, chiffre {valeur, legende}, pourquoi, transmission (le savoir à retenir), approfondir, sources [{label, url}], visuel {fichier, disponible, legende, recherche, credit, motif, donnees}, forme (sculpture 3D, voir js/3d/formes.js), matiere, teinte (facultatif), cle (pièce maîtresse de la salle), echos (ids d'œuvres liées), alt (description de la sculpture), question (salle Agora). Pour ajouter une image : déposez le fichier dans assets/visuels/, puis passez visuel.disponible à true.",
+
+  "oeuvres": [
+    {
+      "id": "crispr", "salle": "vivant", "annee": 2012, "cle": true,
+      "titre": "CRISPR-Cas9, les ciseaux de l'ADN",
+      "chapo": "En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient dans la revue Science une méthode pour couper l'ADN à un endroit choisi, guidée par une courte molécule d'ARN. Simple et peu coûteux, l'outil gagne les laboratoires du monde entier en quelques années.",
+      "chiffre": { "valeur": "11 ans", "legende": "séparent la publication du premier traitement autorisé, Casgevy, en 2023" },
+      "pourquoi": "En novembre 2023 au Royaume-Uni, puis en décembre aux États-Unis, Casgevy devient le premier médicament fondé sur CRISPR : il traite la drépanocytose et la bêta-thalassémie, deux maladies héréditaires du sang. Les deux chercheuses reçoivent le prix Nobel de chimie 2020.",
+      "transmission": "Une recherche fondamentale, ici sur la défense des bactéries contre les virus, peut transformer toute la médecine.",
+      "approfondir": "CRISPR est d'abord un système immunitaire de bactéries. Les chercheuses ont compris qu'on pouvait le reprogrammer : il suffit de changer la séquence de l'ARN guide pour viser un autre gène. La technique sert aussi à la recherche fondamentale, au diagnostic et à l'agriculture.",
+      "sources": [
+        { "label": "Prix Nobel de chimie 2020, nobelprize.org", "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/" },
+        { "label": "FDA, approbation de Casgevy (8 décembre 2023)", "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease" }
+      ],
+      "visuel": { "fichier": "assets/visuels/crispr.webp", "disponible": false, "legende": "Le complexe Cas9 et son ARN guide fixés sur la double hélice d'ADN.", "recherche": "Modèle moléculaire de Cas9 (structure PDB 4OO8) ; Wikimedia Commons, vérifier la licence", "credit": "À renseigner", "motif": "helice" },
+      "forme": "helice", "matiere": "bronze",
+      "echos": ["therapies", "xenogreffe"],
+      "alt": "Une double hélice d'ADN en bronze, interrompue en son milieu comme si on venait de la couper."
+    },
+    {
+      "id": "arnm", "salle": "vivant", "annee": 2020,
+      "titre": "Les vaccins à ARN messager",
+      "chapo": "Le 2 décembre 2020, le Royaume-Uni autorise le premier vaccin à ARN messager contre la Covid-19, moins d'un an après la publication du génome du virus. Cette rapidité repose sur des décennies de recherche, notamment celles de Katalin Karikó et Drew Weissman.",
+      "chiffre": { "valeur": "< 1 an", "legende": "entre la séquence du virus (janvier 2020) et le premier vaccin autorisé" },
+      "pourquoi": "L'ARN messager fait fabriquer brièvement à nos cellules une protéine du virus, que le système immunitaire apprend à reconnaître. Des milliards de doses ont été administrées. Karikó et Weissman reçoivent le prix Nobel de médecine 2023.",
+      "transmission": "Partager immédiatement les données scientifiques fait gagner un temps qui se compte en vies.",
+      "approfondir": "Dès janvier 2020, la séquence du coronavirus est publiée en ligne : des équipes du monde entier conçoivent des vaccins en quelques jours. Karikó et Weissman avaient montré dès 2005 comment modifier l'ARN pour qu'il ne déclenche pas d'inflammation.",
+      "sources": [
+        { "label": "Prix Nobel de physiologie ou médecine 2023, nobelprize.org", "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/arnm.webp", "disponible": false, "legende": "Une nanoparticule lipidique transportant un brin d'ARN messager.", "recherche": "Schéma de nanoparticule lipidique ARNm ; NIH / NIAID (souvent domaine public), vérifier la licence", "credit": "À renseigner", "motif": "molecule" },
+      "forme": "arn", "matiere": "ceramique",
+      "echos": ["vaccins-cancer", "pandemies"],
+      "alt": "Une sphère faite de petites perles, au centre de laquelle s'enroule un fin ruban."
+    },
+    {
+      "id": "alphafold", "salle": "vivant", "annee": 2021,
+      "titre": "AlphaFold, la forme des protéines",
+      "chapo": "Fin 2020, le programme AlphaFold 2 prédit la forme en trois dimensions des protéines avec une précision proche de l'expérience. En 2021, ses prédictions deviennent librement consultables dans une base ouverte, créée avec l'Institut européen de bio-informatique (EMBL-EBI).",
+      "chiffre": { "valeur": "200 millions", "legende": "de structures de protéines en accès libre dès 2022" },
+      "pourquoi": "Déterminer la forme d'une seule protéine pouvait demander des années de laboratoire. Des chercheurs du monde entier s'appuient désormais sur ces prédictions pour comprendre des maladies ou concevoir des enzymes. Prix Nobel de chimie 2024 : Demis Hassabis et John Jumper, avec David Baker.",
+      "transmission": "Une intelligence artificielle devient un bien commun quand ses résultats sont ouverts à tous et vérifiés par la science.",
+      "approfondir": "La forme d'une protéine détermine sa fonction : enzyme, anticorps, transporteur. Prédire cette forme à partir de la seule chaîne d'acides aminés était un défi ouvert depuis cinquante ans. David Baker partage le prix pour avoir conçu des protéines entièrement nouvelles.",
+      "sources": [
+        { "label": "Prix Nobel de chimie 2024, nobelprize.org", "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/alphafold.webp", "disponible": false, "legende": "Une protéine repliée, colorée selon la confiance de la prédiction.", "recherche": "AlphaFold Protein Structure Database (alphafold.ebi.ac.uk), données sous licence CC BY 4.0", "credit": "À renseigner", "motif": "molecule" },
+      "forme": "proteine", "matiere": "verre",
+      "echos": ["unesco-ia", "acces-ouvert"],
+      "alt": "Un long tube de verre replié sur lui-même, avec des segments en spirale."
+    },
+    {
+      "id": "sida", "salle": "vivant", "annee": 2030,
+      "titre": "Le sida n'est plus une menace de santé publique",
+      "chapo": "En 2030, l'objectif fixé par les Nations unies est atteint : le VIH ne provoque plus d'épidémie hors de contrôle. Une injection préventive deux fois par an, le lénacapavir, rend la protection aussi discrète qu'efficace, y compris là où se rendre souvent dans un centre de santé est difficile.",
+      "chiffre": { "valeur": "2", "legende": "injections par an suffisent pour se protéger du VIH" },
+      "pourquoi": "Dans les essais cliniques publiés en 2024, plus de 99,9 % des personnes protégées par le lénacapavir sont restées séronégatives. Approuvé aux États-Unis en juin 2025, il est aussi produit sous licence par des fabricants de génériques pour les pays les plus touchés.",
+      "transmission": "Un médicament ne vaut que s'il atteint ceux qui en ont besoin : le prix et la distribution font partie de l'invention.",
+      "approfondir": "Mettre fin au sida comme menace de santé publique en 2030 est la cible 3.3 des Objectifs de développement durable, adoptés en 2015. La revue Science a désigné le lénacapavir « percée de l'année » 2024.",
+      "sources": [
+        { "label": "Nations unies, Objectif de développement durable 3", "url": "https://sdgs.un.org/goals/goal3" }
+      ],
+      "visuel": { "fichier": "assets/visuels/sida.webp", "disponible": false, "legende": "Le ruban rouge, symbole mondial de la lutte contre le sida depuis 1991.", "recherche": "Ruban rouge ; illustration libre ou photo d'une campagne ONUSIDA, vérifier la licence", "credit": "À renseigner", "motif": "ruban" },
+      "forme": "ruban", "matiere": "laque", "teinte": "#B3261E",
+      "echos": ["arnm"],
+      "alt": "Un ruban rouge laqué, replié en boucle sur lui-même."
+    },
+    {
+      "id": "vaccins-cancer", "salle": "vivant", "annee": 2030,
+      "titre": "Le vaccin contre son propre cancer",
+      "chapo": "En 2030, dix mille patients ont reçu au Royaume-Uni un vaccin à ARN conçu à partir de leur propre tumeur. Le système immunitaire apprend à reconnaître les mutations propres à chaque cancer et à les attaquer après la chirurgie, pour éviter les rechutes.",
+      "chiffre": { "valeur": "10 000", "legende": "patients traités en 2030 par le service de santé britannique" },
+      "pourquoi": "Le traitement s'adapte à la personne, et non l'inverse. C'est la technologie des vaccins contre la Covid-19, réorientée contre le cancer.",
+      "transmission": "Une découverte faite pour une urgence peut ouvrir une voie bien plus large.",
+      "approfondir": "L'objectif a été fixé en 2023 par un partenariat entre le NHS et l'entreprise BioNTech. En mai 2024, un premier patient anglais reçoit un vaccin personnalisé contre le cancer colorectal grâce au programme « Cancer Vaccine Launch Pad ».",
+      "sources": [
+        { "label": "NHS England, Cancer Vaccine Launch Pad", "url": "https://www.england.nhs.uk/cancer/nhs-cancer-vaccine-launch-pad/" },
+        { "label": "Gouvernement britannique, accord avec BioNTech (2023)", "url": "https://www.gov.uk/government/news/major-agreement-to-deliver-new-cancer-vaccine-trials" }
+      ],
+      "visuel": { "fichier": "assets/visuels/vaccins-cancer.webp", "disponible": false, "legende": "Des lymphocytes T entourant une cellule cancéreuse (microscopie électronique).", "recherche": "Photo de lymphocytes T attaquant une cellule cancéreuse ; NIH / NCI, vérifier la licence", "credit": "À renseigner", "motif": "cellules" },
+      "forme": "immunite", "matiere": "cuivre",
+      "echos": ["arnm"],
+      "alt": "Une sphère de cuivre hérissée de petites antennes en forme de Y, qui s'y accrochent."
+    },
+    {
+      "id": "xenogreffe", "salle": "vivant", "annee": 2040,
+      "titre": "Des organes pour tous ceux qui attendent",
+      "chapo": "En 2040, recevoir un rein de porc génétiquement adapté est devenu une greffe courante. Les listes d'attente, où des milliers de personnes mouraient chaque année faute de donneur, se vident enfin.",
+      "chiffre": { "valeur": "16 mars 2024", "legende": "première greffe d'un rein de porc modifié chez un patient vivant, à Boston" },
+      "pourquoi": "Les organes sont modifiés avec CRISPR pour retirer les gènes de porc problématiques et ajouter des gènes humains de tolérance : le corps du receveur ne les rejette plus.",
+      "transmission": "Le don d'organes reste irremplaçable : la science élargit les solutions, elle ne remplace pas la solidarité.",
+      "approfondir": "La première greffe est réalisée au Massachusetts General Hospital sur Richard Slayman, 62 ans, avec un rein produit par l'entreprise eGenesis, dans le cadre d'un usage compassionnel autorisé par la FDA.",
+      "sources": [
+        { "label": "Massachusetts General Hospital, communiqué de mars 2024", "url": "https://www.massgeneral.org/news/press-release/worlds-first-genetically-edited-pig-kidney-transplant-into-living-recipient" }
+      ],
+      "visuel": { "fichier": "assets/visuels/xenogreffe.webp", "disponible": false, "legende": "L'équipe chirurgicale du Massachusetts General Hospital, mars 2024.", "recherche": "Photo officielle MGH (usage presse), vérifier les droits", "credit": "À renseigner", "motif": "cellules" },
+      "forme": "rein", "matiere": "ceramique",
+      "echos": ["crispr"],
+      "alt": "Un rein de céramique lisse, posé sur un petit socle."
+    },
+
+    {
+      "id": "ondes", "salle": "cosmos", "annee": 2015,
+      "titre": "Entendre, puis voir les trous noirs",
+      "chapo": "Le 14 septembre 2015, les deux détecteurs LIGO, aux États-Unis, captent pour la première fois une onde gravitationnelle : un frémissement de l'espace-temps produit par la fusion de deux trous noirs. Annoncée en février 2016, la découverte confirme une prédiction d'Einstein vieille d'un siècle.",
+      "chiffre": { "valeur": "1,3 milliard", "legende": "d'années de voyage pour l'onde avant d'atteindre la Terre" },
+      "pourquoi": "Une nouvelle manière d'observer l'Univers est née. Le 10 avril 2019, le réseau Event Horizon Telescope dévoile la première image d'un trou noir, au cœur de la galaxie M87. Prix Nobel de physique 2017 : Rainer Weiss, Barry Barish et Kip Thorne.",
+      "transmission": "Une théorie peut attendre cent ans sa preuve : la science avance aussi par la patience.",
+      "approfondir": "Le passage de l'onde a modifié la longueur des bras de 4 km des détecteurs d'une infime fraction de la taille d'un proton. Pour photographier le trou noir de M87, des radiotélescopes répartis sur plusieurs continents ont été synchronisés : un télescope virtuel grand comme la Terre.",
+      "sources": [
+        { "label": "LIGO Caltech, annonce du 11 février 2016", "url": "https://www.ligo.caltech.edu/news/ligo20160211" },
+        { "label": "Prix Nobel de physique 2017, nobelprize.org", "url": "https://www.nobelprize.org/prizes/physics/2017/press-release/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/ondes.webp", "disponible": false, "legende": "L'ombre du trou noir de M87, Event Horizon Telescope, 2019.", "recherche": "Image EHT de M87* ; Event Horizon Telescope, licence CC BY 4.0", "credit": "EHT Collaboration (à confirmer)", "motif": "ondes" },
+      "forme": "ondes", "matiere": "acier",
+      "echos": ["lisa"],
+      "alt": "Deux petites sphères d'acier en orbite l'une autour de l'autre, au-dessus d'une nappe de cercles ondulants."
+    },
+    {
+      "id": "jwst", "salle": "cosmos", "annee": 2022, "cle": true,
+      "titre": "Le télescope spatial James-Webb",
+      "chapo": "Lancé par une fusée Ariane 5 depuis Kourou le 25 décembre 2021, le télescope James-Webb (NASA, ESA, Agence spatiale canadienne) déploie dans l'espace un miroir de 6,5 mètres. Ses premières images, publiées le 12 juillet 2022, montrent l'Univers tel qu'il était il y a plus de 13 milliards d'années.",
+      "chiffre": { "valeur": "6,5 m", "legende": "de miroir, en 18 segments de béryllium recouverts d'or" },
+      "pourquoi": "Il observe en infrarouge les premières galaxies, la naissance des étoiles et l'atmosphère de planètes autour d'autres soleils. Des milliers d'ingénieurs et de scientifiques de quatorze pays y ont travaillé pendant plus de vingt ans.",
+      "transmission": "Les grandes découvertes demandent des projets plus longs qu'une carrière : il faut savoir passer le relais.",
+      "approfondir": "Le télescope tourne autour du point de Lagrange L2, à 1,5 million de kilomètres de la Terre. Son pare-soleil à cinq couches, grand comme un court de tennis, le garde à environ −230 °C. Grâce à la précision du lancement par Ariane 5, il dispose de carburant pour bien plus que les dix ans prévus.",
+      "sources": [
+        { "label": "NASA, mission Webb", "url": "https://science.nasa.gov/mission/webb/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/jwst.webp", "disponible": false, "legende": "« Premier champ profond » de Webb : l'amas de galaxies SMACS 0723, juillet 2022.", "recherche": "Webb's First Deep Field ; NASA, ESA, CSA, STScI (images NASA généralement domaine public), vérifier", "credit": "NASA, ESA, CSA, STScI", "motif": "hexagones" },
+      "forme": "miroir", "matiere": "or",
+      "echos": ["elt"],
+      "alt": "Un miroir en nid d'abeilles fait de dix-huit hexagones dorés, posé sur un pare-soleil en feuillets."
+    },
+    {
+      "id": "artemis2", "salle": "cosmos", "annee": 2026,
+      "titre": "Artemis II, le retour autour de la Lune",
+      "chapo": "Du 1er au 10 avril 2026, Reid Wiseman, Victor Glover, Christina Koch et le Canadien Jeremy Hansen font le tour de la Lune à bord du vaisseau Orion. C'est le premier vol habité vers la Lune depuis Apollo 17, en 1972.",
+      "chiffre": { "valeur": "406 771 km", "legende": "de la Terre le 6 avril 2026 : jamais des êtres humains n'étaient allés aussi loin" },
+      "pourquoi": "L'équipage bat le record de distance d'Apollo 13 (1970). Il compte la première femme, la première personne noire et le premier non-Américain à voyager vers la Lune. Le module de service d'Orion est fourni par l'Agence spatiale européenne.",
+      "transmission": "Explorer reste un projet commun : à plusieurs nations, on va plus loin.",
+      "approfondir": "Orion suit une trajectoire de « retour libre » : la gravité de la Lune suffit à renvoyer le vaisseau vers la Terre. La capsule amerrit dans le Pacifique, au large de San Diego, après près de dix jours de mission.",
+      "sources": [
+        { "label": "NASA, mission Artemis II", "url": "https://www.nasa.gov/mission/artemis-ii/" },
+        { "label": "NASA, record de distance (6 avril 2026)", "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight" }
+      ],
+      "visuel": { "fichier": "assets/visuels/artemis2.webp", "disponible": false, "legende": "La Terre vue depuis Orion pendant le survol de la Lune, avril 2026.", "recherche": "Photothèque NASA Artemis II (images NASA généralement domaine public)", "credit": "NASA", "motif": "orbite" },
+      "forme": "huit", "matiere": "acier",
+      "echos": ["lune", "iss"],
+      "alt": "Deux sphères, la Terre et la Lune, reliées par une trajectoire d'acier en forme de huit."
+    },
+    {
+      "id": "elt", "salle": "cosmos", "annee": 2029,
+      "titre": "L'Extremely Large Telescope ouvre les yeux",
+      "chapo": "En mars 2029, l'Extremely Large Telescope de l'Observatoire européen austral capte sa première lumière, au sommet du Cerro Armazones, dans le désert d'Atacama, au Chili. Avec un miroir principal de 39 mètres, c'est le plus grand télescope optique jamais construit.",
+      "chiffre": { "valeur": "39 m", "legende": "de miroir principal, assemblé à partir de 798 segments hexagonaux" },
+      "pourquoi": "Il recueille environ treize fois plus de lumière que les plus grands télescopes optiques de 2020 et peut photographier directement des planètes autour d'autres étoiles. Ses premières observations scientifiques commencent fin 2030.",
+      "transmission": "Voir plus loin demande de mettre en commun les moyens de nombreux pays.",
+      "approfondir": "La construction commence en 2017. L'Observatoire européen austral réunit seize États européens, avec le Chili comme pays hôte. Le télescope doit aussi analyser l'atmosphère de planètes rocheuses pour y chercher des signes de vie.",
+      "sources": [
+        { "label": "ESO, calendrier de l'ELT", "url": "https://elt.eso.org/about/timeline/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/elt.webp", "disponible": false, "legende": "Le dôme de l'ELT au sommet du Cerro Armazones (Chili).", "recherche": "Photothèque ESO (licence CC BY 4.0)", "credit": "ESO", "motif": "hexagones" },
+      "forme": "coupole", "matiere": "ceramique", "teinte": "#E6E3DC",
+      "echos": ["jwst"],
+      "alt": "Une coupole blanche d'observatoire, ouverte par une fente, sur un tambour cylindrique."
+    },
+    {
+      "id": "dragonfly", "salle": "cosmos", "annee": 2034,
+      "titre": "Dragonfly vole sur Titan",
+      "chapo": "En 2034, après six ans de voyage, le drone Dragonfly de la NASA se pose sur Titan, la plus grande lune de Saturne. Il vole de site en site pour étudier une chimie organique proche de celle de la Terre primitive.",
+      "chiffre": { "valeur": "8", "legende": "rotors pour voler dans l'atmosphère épaisse de Titan" },
+      "pourquoi": "Après l'hélicoptère Ingenuity sur Mars, un second engin volant explore un autre monde, sur plus d'une centaine de kilomètres. Sur Titan, l'air est environ quatre fois plus dense que sur Terre et la gravité sept fois plus faible.",
+      "transmission": "Chercher les origines de la vie ailleurs, c'est aussi apprendre ce qui la rend précieuse ici.",
+      "approfondir": "Dragonfly est lancé en juillet 2028 par une fusée Falcon Heavy. Il emporte un générateur nucléaire à radio-isotopes, car la lumière du Soleil est trop faible si loin de lui.",
+      "sources": [
+        { "label": "NASA, mission Dragonfly", "url": "https://science.nasa.gov/mission/dragonfly/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/dragonfly.webp", "disponible": false, "legende": "Vue d'artiste de Dragonfly au-dessus des dunes de Titan.", "recherche": "NASA / Johns Hopkins APL, vue d'artiste de Dragonfly, vérifier la licence", "credit": "NASA / JHU-APL", "motif": "orbite" },
+      "forme": "octocoptere", "matiere": "acier",
+      "echos": ["jwst"],
+      "alt": "Un drone à huit rotors, posé sur deux patins."
+    },
+    {
+      "id": "lisa", "salle": "cosmos", "annee": 2035,
+      "titre": "LISA, une antenne de 2,5 millions de kilomètres",
+      "chapo": "En 2035, trois satellites de l'Agence spatiale européenne s'envolent sur une fusée Ariane 6. En orbite autour du Soleil, ils forment un triangle de 2,5 millions de kilomètres de côté, reliés par des lasers, pour capter les ondes gravitationnelles des trous noirs géants.",
+      "chiffre": { "valeur": "2,5 millions", "legende": "de kilomètres entre chaque satellite, plus de six fois la distance Terre-Lune" },
+      "pourquoi": "Depuis l'espace, loin des vibrations terrestres, LISA capte des ondes que les détecteurs au sol ne peuvent pas entendre, comme la fusion de trous noirs de millions de masses solaires.",
+      "transmission": "Une découverte devient un instrument : chaque génération construit l'outil qui prolonge la précédente.",
+      "approfondir": "La mission est adoptée par l'ESA le 25 janvier 2024, en partenariat avec la NASA, qui fournit notamment les lasers et les télescopes. Son principe a été testé avec succès par le satellite LISA Pathfinder entre 2015 et 2017.",
+      "sources": [
+        { "label": "ESA, LISA reçoit le feu vert (25 janvier 2024)", "url": "https://www.esa.int/Science_Exploration/Space_Science/Capturing_the_ripples_of_spacetime_LISA_gets_go-ahead" }
+      ],
+      "visuel": { "fichier": "assets/visuels/lisa.webp", "disponible": false, "legende": "Vue d'artiste des trois satellites LISA reliés par des faisceaux laser.", "recherche": "ESA, vue d'artiste LISA (licence CC BY-SA 3.0 IGO), vérifier", "credit": "ESA", "motif": "triangle" },
+      "forme": "triangle", "matiere": "or",
+      "echos": ["ondes"],
+      "alt": "Trois petits satellites dorés aux sommets d'un triangle, reliés par de fins rayons."
+    },
+
+    {
+      "id": "paris", "salle": "planete", "annee": 2015,
+      "titre": "L'Accord de Paris",
+      "chapo": "Le 12 décembre 2015, à la COP21, 196 Parties adoptent un accord pour contenir le réchauffement « nettement en dessous de 2 °C » et poursuivre les efforts pour le limiter à 1,5 °C. Il entre en vigueur moins d'un an plus tard, le 4 novembre 2016.",
+      "chiffre": { "valeur": "196", "legende": "Parties l'adoptent : pays riches et pays en développement ensemble" },
+      "pourquoi": "Pour la première fois, presque tous les pays s'engagent sur le climat. Chacun fixe ses propres objectifs et doit les rehausser tous les cinq ans : l'accord est conçu pour progresser.",
+      "transmission": "Un accord imparfait mais universel vaut mieux qu'un accord parfait que personne ne signe.",
+      "approfondir": "Avant 2015, les politiques en place menaient vers un réchauffement proche de 4 °C à la fin du siècle. Les engagements pris depuis ont infléchi cette trajectoire, sans encore atteindre l'objectif.",
+      "sources": [
+        { "label": "CCNUCC, l'Accord de Paris", "url": "https://unfccc.int/process-and-meetings/the-paris-agreement" }
+      ],
+      "visuel": { "fichier": "assets/visuels/paris.webp", "disponible": false, "legende": "La séance plénière de la COP21 au moment de l'adoption, 12 décembre 2015.", "recherche": "Photothèque CCNUCC (Flickr UNclimatechange), vérifier la licence", "credit": "À renseigner", "motif": "globe" },
+      "forme": "globe", "matiere": "bronze",
+      "echos": ["trente-trente", "solaire"],
+      "alt": "Un globe de bronze ceinturé d'un anneau, comme une promesse qui fait le tour du monde."
+    },
+    {
+      "id": "solaire", "salle": "planete", "annee": 2020,
+      "titre": "Le solaire, électricité la moins chère de l'histoire",
+      "chapo": "Entre 2010 et 2020, le coût de l'électricité produite par les grandes centrales solaires baisse de 85 %. En 2020, l'Agence internationale de l'énergie constate que le solaire offre, dans de nombreux pays, l'électricité la moins chère jamais produite.",
+      "chiffre": { "valeur": "−85 %", "legende": "de coût par kilowattheure solaire entre 2010 et 2020 (IRENA)" },
+      "pourquoi": "Une technologie longtemps réservée aux satellites devient la source d'électricité qui se développe le plus vite au monde. Une production à grande échelle et des milliers de petites améliorations ont fait la différence.",
+      "transmission": "Le progrès n'est pas toujours une invention spectaculaire : c'est souvent une courbe de prix qui baisse, année après année.",
+      "approfondir": "Selon l'Agence internationale pour les énergies renouvelables (IRENA), le coût moyen passe de 0,381 à 0,057 dollar par kilowattheure. Les premières cellules photovoltaïques alimentaient déjà un satellite, Vanguard 1, en 1958.",
+      "sources": [
+        { "label": "IRENA, Renewable Power Generation Costs in 2020", "url": "https://www.irena.org/publications/2021/Jun/Renewable-Power-Costs-in-2020" }
+      ],
+      "visuel": { "fichier": "assets/visuels/solaire.webp", "disponible": false, "legende": "Coût moyen de l'électricité solaire, 2010–2020.", "recherche": "Graphique tiré du rapport IRENA 2020, ou photo de centrale solaire (Wikimedia Commons), vérifier la licence", "credit": "D'après IRENA", "motif": "courbe", "donnees": { "de": ["2010", "0,381 $/kWh"], "a": ["2020", "0,057 $/kWh"], "sens": "baisse" } },
+      "forme": "panneau", "matiere": "acier",
+      "echos": ["iter", "paris"],
+      "alt": "Un petit champ de panneaux solaires inclinés vers un disque de soleil."
+    },
+    {
+      "id": "haute-mer", "salle": "planete", "annee": 2023,
+      "titre": "Le traité sur la haute mer",
+      "chapo": "Le 19 juin 2023, les Nations unies adoptent un traité pour protéger la vie marine dans les eaux internationales, qui n'appartiennent à aucun pays. Ratifié par plus de soixante États, il entre en vigueur le 17 janvier 2026.",
+      "chiffre": { "valeur": "2/3", "legende": "de l'océan mondial se trouvent hors de toute juridiction nationale" },
+      "pourquoi": "Il devient possible de créer des aires marines protégées en pleine mer et d'exiger des études d'impact avant les activités qui menacent les écosystèmes.",
+      "transmission": "On peut protéger ensemble ce qui n'appartient à personne.",
+      "approfondir": "La haute mer couvre près de la moitié de la surface de la planète. Le traité organise aussi le partage des bénéfices tirés des ressources génétiques marines, par exemple pour la recherche de médicaments.",
+      "sources": [
+        { "label": "Nations unies, accord BBNJ", "url": "https://www.un.org/bbnj/" },
+        { "label": "Commission européenne, entrée en vigueur (16 janvier 2026)", "url": "https://oceans-and-fisheries.ec.europa.eu/news/high-seas-treaty-enters-force-milestone-ocean-conservation-2026-01-16_en" }
+      ],
+      "visuel": { "fichier": "assets/visuels/haute-mer.webp", "disponible": false, "legende": "Pleine mer, loin de toute côte.", "recherche": "Photo de haute mer (NOAA, souvent domaine public), vérifier la licence", "credit": "À renseigner", "motif": "globe" },
+      "forme": "vague", "matiere": "verre", "teinte": "#2F6F8F",
+      "echos": ["trente-trente", "droits-nature"],
+      "alt": "Trois vagues de verre bleuté superposées."
+    },
+    {
+      "id": "trente-trente", "salle": "planete", "annee": 2030,
+      "titre": "30 % de la planète protégés",
+      "chapo": "En 2030, 30 % des terres et 30 % des mers du globe sont des espaces protégés, gérés avec les peuples autochtones et les communautés locales. L'objectif avait été fixé en décembre 2022 par le Cadre mondial de la biodiversité de Kunming-Montréal.",
+      "chiffre": { "valeur": "30 × 30", "legende": "30 % des terres et des mers protégées en 2030" },
+      "pourquoi": "Forêts, mangroves et récifs abritent la plus grande part du vivant, stockent du carbone et protègent les côtes. Le traité sur la haute mer rend l'objectif possible jusqu'en pleine mer.",
+      "transmission": "Protéger la nature, c'est aussi reconnaître le savoir de ceux qui l'habitent depuis toujours.",
+      "approfondir": "Adopté le 19 décembre 2022 à la COP15, à Montréal, le cadre fixe 23 cibles pour 2030, parmi lesquelles restaurer 30 % des écosystèmes dégradés et réduire de moitié l'introduction d'espèces envahissantes.",
+      "sources": [
+        { "label": "Convention sur la diversité biologique, cadre de Kunming-Montréal", "url": "https://www.cbd.int/gbf" }
+      ],
+      "visuel": { "fichier": "assets/visuels/trente-trente.webp", "disponible": false, "legende": "Une mangrove protégée, à marée haute.", "recherche": "Photo de mangrove ou de réserve naturelle (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "globe" },
+      "forme": "archipel", "matiere": "ceramique", "teinte": "#5E8A55",
+      "echos": ["haute-mer", "droits-nature"],
+      "alt": "Un disque de céramique en forme d'archipel, couvert de petits arbres sur près d'un tiers de sa surface."
+    },
+    {
+      "id": "iter", "salle": "planete", "annee": 2039,
+      "titre": "ITER allume l'énergie des étoiles",
+      "chapo": "En 2039, à Saint-Paul-lez-Durance, en Provence, le réacteur expérimental ITER fait fusionner du deutérium et du tritium. Trente-cinq pays ont uni leurs moyens pour reproduire sur Terre la réaction qui fait briller le Soleil.",
+      "chiffre": { "valeur": "500 MW", "legende": "de puissance de fusion visés pour 50 MW injectés dans le plasma" },
+      "pourquoi": "La fusion produit une énergie considérable sans émettre de CO₂ ni laisser de déchets radioactifs à vie longue. ITER doit démontrer qu'elle peut fournir dix fois plus d'énergie qu'on n'en injecte dans le plasma.",
+      "transmission": "Certains projets se mesurent en générations : on y travaille pour des résultats que d'autres verront.",
+      "approfondir": "Le 5 décembre 2022, en Californie, le laboratoire NIF obtient pour la première fois plus d'énergie de fusion (3,15 mégajoules) que l'énergie laser envoyée sur la cible (2,05 mégajoules). Le calendrier d'ITER, révisé en 2024, fixe le début de l'exploitation scientifique en 2034 et le combustible deutérium-tritium en 2039.",
+      "sources": [
+        { "label": "ITER, nouveau calendrier de référence (juillet 2024)", "url": "https://iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf" }
+      ],
+      "visuel": { "fichier": "assets/visuels/iter.webp", "disponible": false, "legende": "Le hall d'assemblage du tokamak ITER, à Saint-Paul-lez-Durance.", "recherche": "Photothèque ITER Organization (autorisation requise)", "credit": "ITER Organization", "motif": "tore" },
+      "forme": "tokamak", "matiere": "cuivre",
+      "echos": ["solaire"],
+      "alt": "Un anneau creux de cuivre entouré de bobines en forme de D."
+    },
+    {
+      "id": "ozone", "salle": "planete", "annee": 2040, "cle": true,
+      "titre": "La couche d'ozone réparée",
+      "chapo": "Vers 2040, la couche d'ozone retrouve, sur la majeure partie du globe, son épaisseur de 1980, avant l'apparition du « trou ». Elle se reconstitue vers 2045 au-dessus de l'Arctique et vers 2066 au-dessus de l'Antarctique.",
+      "chiffre": { "valeur": "≈ 99 %", "legende": "des substances interdites qui détruisent l'ozone ont été éliminées" },
+      "pourquoi": "C'est la preuve qu'un dommage planétaire peut être réparé. Le Protocole de Montréal (1987) devient en 2009 le premier traité de l'histoire de l'ONU ratifié par tous les pays. En 2016, l'amendement de Kigali l'étend aux HFC, de puissants gaz à effet de serre.",
+      "transmission": "Quand la science alerte et que les pays agissent ensemble, la planète peut guérir.",
+      "approfondir": "Ce calendrier, annoncé dès janvier 2023 par l'évaluation scientifique de l'Organisation météorologique mondiale et du PNUE, est tenu. L'amendement de Kigali permet à lui seul d'éviter jusqu'à 0,5 °C de réchauffement à la fin du siècle.",
+      "sources": [
+        { "label": "OMM, la reconstitution de la couche d'ozone est en bonne voie (2023)", "url": "https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc" }
+      ],
+      "visuel": { "fichier": "assets/visuels/ozone.webp", "disponible": false, "legende": "Le trou d'ozone au-dessus de l'Antarctique, mesuré par satellite.", "recherche": "NASA Ozone Watch (images NASA généralement domaine public)", "credit": "NASA", "motif": "globe" },
+      "forme": "ozone", "matiere": "verre", "teinte": "#7FB4C9",
+      "echos": ["paris"],
+      "alt": "Une petite Terre protégée par une coque de verre transparente, presque refermée."
+    },
+
+    {
+      "id": "marrakech", "salle": "savoirs", "annee": 2013, "cle": true,
+      "titre": "Le traité de Marrakech",
+      "chapo": "Le 27 juin 2013, les États membres de l'Organisation mondiale de la propriété intellectuelle adoptent un traité qui facilite l'accès aux livres pour les personnes aveugles, malvoyantes ou ayant d'autres difficultés de lecture. Il entre en vigueur le 30 septembre 2016.",
+      "chiffre": { "valeur": "< 10 %", "legende": "des ouvrages publiés existaient en braille, en gros caractères ou en audio" },
+      "pourquoi": "Il autorise la création et l'échange entre pays de livres en braille, en gros caractères ou en audio, sans demander l'autorisation des ayants droit. La bibliothèque adaptée d'un pays peut servir les lecteurs d'un autre.",
+      "transmission": "Rendre accessible, c'est d'abord changer les règles, pas seulement les objets.",
+      "approfondir": "On parlait de « famine du livre ». Le traité porte le nom de la ville marocaine où il a été négocié. C'est aussi pour cela que ce musée se visite entièrement au clavier, à la voix ou en texte seul.",
+      "sources": [
+        { "label": "OMPI, traité de Marrakech", "url": "https://www.wipo.int/marrakesh_treaty/fr/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/marrakech.webp", "disponible": false, "legende": "Lecture d'un livre en braille.", "recherche": "Photo de lecture en braille (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "braille" },
+      "forme": "livre", "matiere": "bronze",
+      "echos": ["crpd", "accessibilite"],
+      "alt": "Un livre ouvert en bronze dont les pages portent des points en relief, comme du braille."
+    },
+    {
+      "id": "malala", "salle": "savoirs", "annee": 2014,
+      "titre": "Malala Yousafzai, prix Nobel de la paix",
+      "chapo": "Le 10 octobre 2014, le prix Nobel de la paix est attribué à Malala Yousafzai et à l'Indien Kailash Satyarthi, pour leur combat contre l'oppression des enfants et pour le droit de tous à l'éducation. À 17 ans, elle est la plus jeune lauréate de l'histoire du prix.",
+      "chiffre": { "valeur": "17 ans", "legende": "la plus jeune lauréate d'un prix Nobel" },
+      "pourquoi": "Grièvement blessée en 2012 au Pakistan pour avoir défendu l'école des filles, elle fait de sa voix un mouvement mondial pour l'éducation.",
+      "transmission": "« Un enfant, un enseignant, un livre et un stylo peuvent changer le monde. » (Malala Yousafzai, Nations unies, 12 juillet 2013)",
+      "approfondir": "Son discours aux Nations unies, le jour de ses 16 ans, est prononcé lors de la journée baptisée « Malala Day ». Son association, le Malala Fund, finance l'éducation des filles dans plusieurs pays.",
+      "sources": [
+        { "label": "Prix Nobel de la paix 2014, nobelprize.org", "url": "https://www.nobelprize.org/prizes/peace/2014/summary/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/malala.webp", "disponible": false, "legende": "Malala Yousafzai lors de son discours aux Nations unies, 2013.", "recherche": "Photo ONU (UN Photo), vérifier les droits", "credit": "À renseigner", "motif": "citation", "donnees": { "texte": "Un enfant, un enseignant, un livre et un stylo peuvent changer le monde." } },
+      "forme": "crayon", "matiere": "laque", "teinte": "#D9A520",
+      "echos": ["communs", "langues"],
+      "alt": "Un grand crayon jaune taillé, posé en oblique."
+    },
+    {
+      "id": "notre-dame", "salle": "savoirs", "annee": 2024,
+      "titre": "Notre-Dame de Paris rouvre ses portes",
+      "chapo": "Le 7 décembre 2024, la cathédrale Notre-Dame de Paris rouvre, plus de cinq ans après l'incendie du 15 avril 2019. Charpentiers, tailleurs de pierre, couvreurs, verriers, facteurs d'orgue et restaurateurs ont reconstruit la charpente et la flèche à l'identique.",
+      "chiffre": { "valeur": "5 ans", "legende": "de chantier pour reconstruire la charpente, la flèche et les voûtes" },
+      "pourquoi": "Le chantier remet en lumière des savoir-faire anciens, comme la taille des poutres à la hache, et les transmet à une nouvelle génération d'artisans.",
+      "transmission": "Un patrimoine se sauve en formant ceux qui sauront l'entretenir.",
+      "approfondir": "Environ 2 000 chênes ont été sélectionnés dans les forêts françaises pour la charpente et la flèche. Des relevés numériques réalisés avant l'incendie ont aidé à reconstruire fidèlement.",
+      "sources": [
+        { "label": "Rebâtir Notre-Dame de Paris (établissement public)", "url": "https://www.rebatirnotredamedeparis.fr/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/notre-dame.webp", "disponible": false, "legende": "La flèche reconstruite de Notre-Dame de Paris, 2024.", "recherche": "Photo de Notre-Dame restaurée (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "arche" },
+      "forme": "cathedrale", "matiere": "pierre",
+      "alt": "La silhouette de pierre d'une cathédrale à deux tours, avec une rosace et une flèche."
+    },
+    {
+      "id": "acces-ouvert", "salle": "savoirs", "annee": 2030,
+      "titre": "La recherche publique en accès libre",
+      "chapo": "En 2030, les résultats de la recherche financée par de l'argent public sont lisibles gratuitement, partout dans le monde, dès leur publication. Les données et les codes qui les accompagnent sont partagés eux aussi.",
+      "chiffre": { "valeur": "0 €", "legende": "pour lire un article de recherche financé par des fonds publics" },
+      "pourquoi": "Un médecin, une enseignante ou un élève peut remonter aux sources d'une découverte sans abonnement coûteux. Vérifier une information devient à la portée de tous.",
+      "transmission": "Le savoir financé par tous doit revenir à tous.",
+      "approfondir": "Le mouvement s'accélère avec le Plan S en Europe, lancé en 2018. En novembre 2021, les 193 États membres de l'UNESCO adoptent une Recommandation sur la science ouverte ; en 2022, les États-Unis exigent l'accès immédiat aux publications issues de la recherche fédérale.",
+      "sources": [
+        { "label": "UNESCO, Recommandation sur une science ouverte (2021)", "url": "https://www.unesco.org/en/open-science" }
+      ],
+      "visuel": { "fichier": "assets/visuels/acces-ouvert.webp", "disponible": false, "legende": "Le cadenas ouvert, symbole de l'accès libre.", "recherche": "Logo Open Access (Wikimedia Commons, CC0)", "credit": "Domaine public (à confirmer)", "motif": "reseau" },
+      "forme": "cadenas", "matiere": "laiton",
+      "echos": ["alphafold", "communs"],
+      "alt": "Un cadenas de laiton dont l'anse est ouverte."
+    },
+    {
+      "id": "langues", "salle": "savoirs", "annee": 2032,
+      "titre": "Les langues autochtones retrouvent leurs écoles",
+      "chapo": "En 2032, au terme de la Décennie internationale des langues autochtones proclamée par l'ONU, des centaines de langues menacées sont enseignées à l'école, traduites en ligne et utilisables sur tous les appareils.",
+      "chiffre": { "valeur": "≈ 7 000", "legende": "langues parlées dans le monde, dont environ 40 % menacées" },
+      "pourquoi": "Chaque langue porte une manière de voir le monde et des savoirs sur les plantes, le climat ou les territoires. Les outils numériques, longtemps réservés à quelques langues, s'ouvrent à toutes.",
+      "transmission": "Quand une langue disparaît, c'est une bibliothèque entière qui se ferme.",
+      "approfondir": "La Décennie 2022–2032 est proclamée par l'Assemblée générale des Nations unies et coordonnée par l'UNESCO. Des communautés enregistrent leurs anciens, rédigent des dictionnaires et créent leurs propres claviers.",
+      "sources": [
+        { "label": "UNESCO, plan d'action mondial de la Décennie des langues autochtones", "url": "https://unesdoc.unesco.org/ark:/48223/pf0000379853" }
+      ],
+      "visuel": { "fichier": "assets/visuels/langues.webp", "disponible": false, "legende": "Une page d'abécédaire bilingue.", "recherche": "Atlas mondial des langues de l'UNESCO ; photo d'école bilingue, vérifier la licence", "credit": "À renseigner", "motif": "bulles" },
+      "forme": "bulles", "matiere": "ceramique",
+      "echos": ["malala"],
+      "alt": "Une grappe de bulles de parole en céramique, de tailles différentes."
+    },
+    {
+      "id": "communs", "salle": "savoirs", "annee": 2045,
+      "titre": "Les communs de l'éducation",
+      "chapo": "En 2045, cours, manuels et outils pédagogiques du monde entier forment un bien commun : chacun peut les utiliser, les traduire et les améliorer. Enseignants et élèves les enrichissent ensemble, comme une encyclopédie vivante.",
+      "chiffre": { "valeur": "1", "legende": "amélioration, et ce sont tous les élèves du monde qui en profitent" },
+      "pourquoi": "Un bon cours écrit à Dakar sert à Lyon, et inversement. La qualité de l'éducation cesse de dépendre des moyens d'une seule école.",
+      "transmission": "Partager un savoir ne le divise pas : il grandit.",
+      "approfondir": "Ces communs prolongent l'esprit de Wikipédia, née en 2001, et la Recommandation de l'UNESCO sur les ressources éducatives libres, adoptée en novembre 2019.",
+      "sources": [
+        { "label": "UNESCO, Recommandation sur les ressources éducatives libres (2019)", "url": "https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer" }
+      ],
+      "visuel": { "fichier": "assets/visuels/communs.webp", "disponible": false, "legende": "Une salle de classe en train de co-écrire un manuel.", "recherche": "Photo libre de classe (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "reseau" },
+      "forme": "arbre", "matiere": "bronze",
+      "echos": ["acces-ouvert", "malala"],
+      "alt": "Un arbre stylisé dont le feuillage est fait de facettes."
+    },
+
+    {
+      "id": "crpd", "salle": "dignite", "annee": 2006, "cle": true,
+      "titre": "La Convention relative aux droits des personnes handicapées",
+      "chapo": "Le 13 décembre 2006, l'Assemblée générale des Nations unies adopte par consensus la Convention relative aux droits des personnes handicapées. Négociée avec les associations de personnes handicapées elles-mêmes, elle entre en vigueur le 3 mai 2008.",
+      "chiffre": { "valeur": "1,3 milliard", "legende": "de personnes vivent avec un handicap important, soit une sur six (OMS, 2022)" },
+      "pourquoi": "Le handicap n'y est plus vu comme un problème médical individuel, mais comme le résultat d'obstacles que la société peut lever : escaliers, documents illisibles, préjugés.",
+      "transmission": "« Rien sur nous sans nous » : on ne décide pas pour les gens sans eux.",
+      "approfondir": "C'est le premier grand traité des droits humains du XXIᵉ siècle. Il couvre l'accessibilité, l'éducation inclusive, le travail et la participation à la vie politique et culturelle.",
+      "sources": [
+        { "label": "Nations unies, Convention relative aux droits des personnes handicapées", "url": "https://social.desa.un.org/issues/disability/crpd/convention-on-the-rights-of-persons-with-disabilities-crpd" }
+      ],
+      "visuel": { "fichier": "assets/visuels/crpd.webp", "disponible": false, "legende": "L'Assemblée générale des Nations unies, décembre 2006.", "recherche": "UN Photo, adoption de la Convention, vérifier les droits", "credit": "À renseigner", "motif": "roue" },
+      "forme": "roue", "matiere": "acier",
+      "echos": ["marrakech", "accessibilite"],
+      "alt": "Une grande roue d'acier à rayons, dont la jante s'ouvre vers le haut."
+    },
+    {
+      "id": "eau", "salle": "dignite", "annee": 2010,
+      "titre": "L'eau potable, un droit humain",
+      "chapo": "Le 28 juillet 2010, l'Assemblée générale des Nations unies reconnaît le droit à une eau potable salubre et propre et à l'assainissement comme un droit de l'homme, « essentiel à la pleine jouissance de la vie et de l'exercice de tous les droits de l'homme ».",
+      "chiffre": { "valeur": "122", "legende": "États votent pour, aucun contre (41 abstentions)" },
+      "pourquoi": "Un besoin vital devient un droit que l'on peut revendiquer. Les États sont appelés à rendre l'eau accessible, sûre et abordable, en priorité pour les plus pauvres.",
+      "transmission": "Nommer un droit, c'est donner à chacun un point d'appui pour l'obtenir.",
+      "approfondir": "La résolution s'inquiète alors que quelque 884 millions de personnes n'aient pas accès à une eau potable sûre et que plus de 2,6 milliards manquent d'assainissement de base. L'accès universel à l'eau potable devient en 2015 la cible 6.1 des Objectifs de développement durable.",
+      "sources": [
+        { "label": "Nations unies, résolution A/RES/64/292", "url": "https://digitallibrary.un.org/record/687002" }
+      ],
+      "visuel": { "fichier": "assets/visuels/eau.webp", "disponible": false, "legende": "Une borne-fontaine dans un village.", "recherche": "Photo UNICEF ou Wikimedia Commons, vérifier la licence", "credit": "À renseigner", "motif": "goutte" },
+      "forme": "goutte", "matiere": "verre", "teinte": "#5B97B5",
+      "echos": ["droits-nature"],
+      "alt": "Une goutte d'eau en verre, suspendue au-dessus du socle."
+    },
+    {
+      "id": "mortalite", "salle": "dignite", "annee": 2022,
+      "titre": "Moins de 5 millions de décès d'enfants",
+      "chapo": "En 2022, pour la première fois, le nombre d'enfants morts avant leur cinquième anniversaire passe sous les 5 millions dans le monde : 4,9 millions. Un chiffre encore immense, mais le plus bas jamais enregistré.",
+      "chiffre": { "valeur": "−51 %", "legende": "de mortalité des moins de 5 ans depuis 2000 (de 76 à 37 pour 1 000 naissances)" },
+      "pourquoi": "Vaccins, moustiquaires, réhydratation orale, sages-femmes formées, accès à l'eau : des solutions simples, déployées à grande échelle, ont sauvé des millions de vies.",
+      "transmission": "Les plus grandes réussites sont parfois silencieuses : ce sont des drames qui n'arrivent pas.",
+      "approfondir": "Ces chiffres sont publiés en mars 2024 par le groupe inter-agences des Nations unies (UNICEF, OMS, Banque mondiale). En octobre 2021, l'OMS recommande le premier vaccin contre le paludisme, maladie qui tue surtout de jeunes enfants en Afrique.",
+      "sources": [
+        { "label": "OMS, communiqué du 13 mars 2024", "url": "https://www.who.int/news/item/13-03-2024-global-child-deaths-reach-historic-low-in-2022---un-report" }
+      ],
+      "visuel": { "fichier": "assets/visuels/mortalite.webp", "disponible": false, "legende": "Mortalité des enfants de moins de 5 ans, 2000–2022.", "recherche": "Graphique UN IGME (childmortality.org), données ouvertes", "credit": "D'après UN IGME", "motif": "courbe", "donnees": { "de": ["2000", "76 ‰"], "a": ["2022", "37 ‰"], "sens": "baisse" } },
+      "forme": "pousse", "matiere": "bronze",
+      "echos": ["arnm", "eau"],
+      "alt": "Une graine de bronze d'où sort une jeune pousse à deux feuilles."
+    },
+    {
+      "id": "accessibilite", "salle": "dignite", "annee": 2030,
+      "titre": "Un numérique accessible à tous",
+      "chapo": "Le 28 juin 2030 s'achève la période de transition de l'Acte européen sur l'accessibilité : sites, applications, livres numériques, banques en ligne et billetteries doivent être utilisables par toutes et tous, au lecteur d'écran, au clavier ou à la voix.",
+      "chiffre": { "valeur": "2030", "legende": "fin de la période de transition de l'Acte européen sur l'accessibilité" },
+      "pourquoi": "Ce qui était une option devient la norme. Une interface pensée pour les personnes handicapées est plus claire pour tout le monde : personnes âgées, voyageurs, utilisateurs pressés.",
+      "transmission": "L'accessibilité n'est pas une option : c'est une qualité.",
+      "approfondir": "Adoptée en 2019, la directive européenne s'applique depuis le 28 juin 2025 aux nouveaux produits et services. Elle prolonge la Convention de l'ONU de 2006 et le traité de Marrakech de 2013.",
+      "sources": [
+        { "label": "Directive (UE) 2019/882, EUR-Lex", "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj" }
+      ],
+      "visuel": { "fichier": "assets/visuels/accessibilite.webp", "disponible": false, "legende": "Navigation au lecteur d'écran sur un téléphone.", "recherche": "Photo libre d'un usage de lecteur d'écran, vérifier la licence", "credit": "À renseigner", "motif": "braille" },
+      "forme": "braille", "matiere": "pierre",
+      "echos": ["marrakech", "crpd"],
+      "alt": "Un boîtier de pierre dont le dessus est couvert de petits points en relief."
+    },
+    {
+      "id": "identite", "salle": "dignite", "annee": 2036,
+      "titre": "Une existence légale pour chaque enfant",
+      "chapo": "En 2036, chaque naissance est enregistrée dès les premiers jours, partout dans le monde, grâce à des registres d'état civil gratuits et reliés aux maternités. Plus aucun enfant n'est « invisible » aux yeux de la loi.",
+      "chiffre": { "valeur": "16.9", "legende": "cible des Objectifs de développement durable : une identité juridique pour tous" },
+      "pourquoi": "Sans acte de naissance, un enfant peut se voir refuser l'école, les soins, la protection contre le travail ou le mariage précoce. Être enregistré, c'est exister pour ses droits.",
+      "transmission": "Être compté, c'est commencer à compter.",
+      "approfondir": "L'enregistrement dès la naissance est un droit inscrit à l'article 7 de la Convention internationale des droits de l'enfant (1989). L'objectif d'une identité juridique pour tous, notamment grâce à l'enregistrement des naissances, est adopté par les Nations unies en 2015.",
+      "sources": [
+        { "label": "UNICEF, enregistrement des naissances (données)", "url": "https://data.unicef.org/topic/child-protection/birth-registration/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/identite.webp", "disponible": false, "legende": "Un acte de naissance remis à une famille.", "recherche": "Photo UNICEF, vérifier les droits", "credit": "À renseigner", "motif": "empreinte" },
+      "forme": "empreinte", "matiere": "laiton",
+      "echos": ["crpd"],
+      "alt": "Une empreinte digitale de laiton, faite de lignes concentriques en relief."
+    },
+    {
+      "id": "therapies", "salle": "dignite", "annee": 2038,
+      "titre": "Guérir la drépanocytose là où elle frappe",
+      "chapo": "En 2038, une thérapie génique en une seule injection soigne la drépanocytose en Afrique subsaharienne, où vivent la majorité des malades. Plus besoin de prélever et de modifier les cellules en laboratoire : l'outil de correction est délivré directement dans l'organisme.",
+      "chiffre": { "valeur": "≈ 75 %", "legende": "des enfants drépanocytaires naissent en Afrique subsaharienne" },
+      "pourquoi": "En 2023, Casgevy guérit déjà la maladie, mais au prix de longues hospitalisations et de plus de deux millions de dollars par patient. Rendre la guérison abordable en fait une réussite pour tous.",
+      "transmission": "Une innovation n'est achevée que lorsqu'elle atteint les plus pauvres.",
+      "approfondir": "Dès 2019, les Instituts nationaux de la santé américains et la Fondation Gates s'engagent à financer des thérapies géniques de la drépanocytose et du VIH adaptées aux pays à faibles ressources.",
+      "sources": [
+        { "label": "NHLBI, collaboration NIH–Fondation Gates (2019)", "url": "https://www.nhlbi.nih.gov/news/2019/nih-launches-new-collaboration-develop-gene-based-cures-sickle-cell-disease-and-hiv" }
+      ],
+      "visuel": { "fichier": "assets/visuels/therapies.webp", "disponible": false, "legende": "Globules rouges normaux et en forme de faucille.", "recherche": "Micrographie de drépanocytes (NIH / CDC, souvent domaine public), vérifier", "credit": "À renseigner", "motif": "cellules" },
+      "forme": "cellule", "matiere": "cuivre",
+      "echos": ["crispr"],
+      "alt": "Deux globules rouges en cuivre, l'un rond, l'autre en forme de faucille, redevenant rond."
+    },
+
+    {
+      "id": "mineurs", "salle": "ensemble", "annee": 2010,
+      "titre": "Les 33 de la mine San José",
+      "chapo": "Le 5 août 2010, un éboulement enferme 33 mineurs à près de 700 mètres sous terre, dans la mine San José, au Chili. Le 13 octobre, après 69 jours, ils remontent tous, un par un, dans la capsule Fénix.",
+      "chiffre": { "valeur": "69 jours", "legende": "sous terre, puis 33 remontées en moins de 24 heures" },
+      "pourquoi": "Foreurs, ingénieurs, médecins, marine chilienne et équipes de plusieurs pays, dont la NASA qui conseille sur la vie en isolement, coopèrent pour réussir ce que l'on croyait impossible.",
+      "transmission": "Face à une crise, la coopération va plus vite que la compétition.",
+      "approfondir": "Pendant dix-sept jours, personne ne sait s'ils sont vivants. Le 22 août, un message remonte accroché à une sonde : « Estamos bien en el refugio los 33 » (« Nous allons bien dans le refuge, les 33 »).",
+      "sources": [
+        { "label": "Encyclopædia Britannica, accident minier de Copiapó", "url": "https://www.britannica.com/event/2010-Copiapo-mining-accident" }
+      ],
+      "visuel": { "fichier": "assets/visuels/mineurs.webp", "disponible": false, "legende": "La capsule Fénix, exposée après le sauvetage.", "recherche": "Photo de la capsule Fénix 2 (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "capsule" },
+      "forme": "capsule", "matiere": "acier",
+      "echos": ["tham-luang"],
+      "alt": "Une capsule étroite et verticale suspendue à un câble, prête à remonter."
+    },
+    {
+      "id": "tham-luang", "salle": "ensemble", "annee": 2018,
+      "titre": "La grotte de Tham Luang",
+      "chapo": "Le 23 juin 2018, douze jeunes footballeurs et leur entraîneur sont piégés par la montée des eaux dans la grotte de Tham Luang, en Thaïlande. Retrouvés vivants par deux plongeurs britanniques le 2 juillet, ils sont tous évacués entre le 8 et le 10 juillet.",
+      "chiffre": { "valeur": "13", "legende": "vies sauvées après dix-huit jours d'opérations" },
+      "pourquoi": "Militaires thaïlandais, plongeurs spéléologues venus de nombreux pays, médecins, ingénieurs et bénévoles unissent leurs compétences. Saman Kunan, ancien plongeur de la marine thaïlandaise, y perd la vie.",
+      "transmission": "Le savoir rare de quelques spécialistes peut sauver des vies, s'il est partagé à temps.",
+      "approfondir": "Les enfants, qui ne savent pas plonger, sont évacués sous sédation, encadrés par des plongeurs à travers des passages noyés, à plusieurs kilomètres de l'entrée. L'opération est suivie en direct par le monde entier.",
+      "sources": [
+        { "label": "National Geographic, l'histoire des plongeurs de Tham Luang", "url": "https://www.nationalgeographic.com/adventure/article/thai-rescue-cave-divers" }
+      ],
+      "visuel": { "fichier": "assets/visuels/tham-luang.webp", "disponible": false, "legende": "L'entrée de la grotte de Tham Luang, Thaïlande.", "recherche": "Photo de l'entrée de la grotte (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "capsule" },
+      "forme": "grotte", "matiere": "pierre",
+      "echos": ["mineurs"],
+      "alt": "Une arche de pierre basse, traversée par une corde qui s'enfonce dans l'ombre."
+    },
+    {
+      "id": "pandemies", "salle": "ensemble", "annee": 2025,
+      "titre": "Le premier Accord mondial sur les pandémies",
+      "chapo": "Le 20 mai 2025, l'Assemblée mondiale de la santé adopte par consensus le premier Accord de l'OMS sur les pandémies, après trois ans de négociations nées des leçons de la Covid-19.",
+      "chiffre": { "valeur": "124", "legende": "États votent pour en commission la veille, aucun contre" },
+      "pourquoi": "Les pays s'engagent à mieux prévenir, à détecter plus tôt et à partager plus équitablement vaccins, traitements et tests lors des prochaines pandémies.",
+      "transmission": "Les leçons d'une crise ne servent que si on les écrit avant de les oublier.",
+      "approfondir": "Pendant la Covid-19, le dispositif COVAX livre près de deux milliards de doses de vaccins à 146 pays et territoires, souvent trop tard pour les plus pauvres. L'Accord prévoit un système de partage des agents pathogènes et des bénéfices qui en découlent.",
+      "sources": [
+        { "label": "OMS, communiqué du 20 mai 2025", "url": "https://www.who.int/news/item/20-05-2025-world-health-assembly-adopts-historic-pandemic-agreement-to-make-the-world-more-equitable-and-safer-from-future-pandemics" }
+      ],
+      "visuel": { "fichier": "assets/visuels/pandemies.webp", "disponible": false, "legende": "L'Assemblée mondiale de la santé à Genève, mai 2025.", "recherche": "Photothèque OMS, vérifier les droits", "credit": "OMS", "motif": "reseau" },
+      "forme": "reseau", "matiere": "bronze",
+      "echos": ["arnm"],
+      "alt": "Une boule de nœuds de bronze reliés entre eux par de fines tiges."
+    },
+    {
+      "id": "alertes", "salle": "ensemble", "annee": 2027,
+      "titre": "Une alerte pour chaque habitant de la Terre",
+      "chapo": "Fin 2027, chaque habitant de la planète est couvert par un système d'alerte précoce : avant une tempête, une crue, une canicule ou un tsunami, un message arrive à temps, dans sa langue, avec les gestes à faire.",
+      "chiffre": { "valeur": "−30 %", "legende": "de dégâts quand une tempête est annoncée 24 heures à l'avance" },
+      "pourquoi": "Les catastrophes ne disparaissent pas, mais elles tuent beaucoup moins. Les pays les plus pauvres, longtemps sans réseau d'observation, sont enfin équipés.",
+      "transmission": "Une alerte n'a de valeur que si elle atteint ceux qui sont le plus exposés.",
+      "approfondir": "L'initiative « Alertes précoces pour tous » est lancée en mars 2022 par le Secrétaire général des Nations unies, António Guterres, et pilotée par l'Organisation météorologique mondiale.",
+      "sources": [
+        { "label": "OMM, initiative Early Warnings for All", "url": "https://wmo.int/site/knowledge-hub/programmes-and-initiatives/early-warnings-all-ew4all" }
+      ],
+      "visuel": { "fichier": "assets/visuels/alertes.webp", "disponible": false, "legende": "Une sirène d'alerte côtière.", "recherche": "Photothèque OMM ou Wikimedia Commons, vérifier la licence", "credit": "À renseigner", "motif": "ondes" },
+      "forme": "signal", "matiere": "laiton",
+      "echos": ["entraide"],
+      "alt": "Un mât de laiton surmonté d'arcs concentriques, comme des ondes qui s'éloignent."
+    },
+    {
+      "id": "iss", "salle": "ensemble", "annee": 2030,
+      "titre": "Trente ans de vie partagée en orbite",
+      "chapo": "Le 2 novembre 2030, la Station spatiale internationale fête trente ans d'occupation humaine continue. Construite et habitée par les États-Unis, la Russie, l'Europe, le Japon et le Canada, elle achève sa mission et passe le relais à de nouvelles stations.",
+      "chiffre": { "valeur": "30 ans", "legende": "de présence humaine ininterrompue dans l'espace" },
+      "pourquoi": "Pendant trois décennies, des équipages de nations parfois rivales sur Terre vivent et travaillent ensemble, à 400 km au-dessus de nos têtes. Des milliers d'expériences y sont menées.",
+      "transmission": "Une coopération durable se construit dans la routine partagée, jour après jour.",
+      "approfondir": "Le premier équipage permanent arrive le 2 novembre 2000. La NASA confie à SpaceX la construction d'un véhicule chargé de faire rentrer la station dans l'atmosphère en toute sécurité, au-dessus d'une zone océanique isolée.",
+      "sources": [
+        { "label": "NASA, plan de transition de la Station spatiale internationale", "url": "https://www.nasa.gov/faqs-the-international-space-station-transition-plan/" }
+      ],
+      "visuel": { "fichier": "assets/visuels/iss.webp", "disponible": false, "legende": "La Station spatiale internationale photographiée depuis un vaisseau qui s'en éloigne.", "recherche": "Photothèque NASA (images NASA généralement domaine public)", "credit": "NASA", "motif": "orbite" },
+      "forme": "station", "matiere": "acier",
+      "echos": ["artemis2", "lune"],
+      "alt": "Une station spatiale miniature : une poutre, des modules et de grands panneaux solaires."
+    },
+    {
+      "id": "entraide", "salle": "ensemble", "annee": 2046, "cle": true,
+      "titre": "Les réseaux d'entraide climatique",
+      "chapo": "En 2046, chaque quartier du monde relie les alertes météo à un réseau d'entraide entre voisins. Lors d'une canicule, d'une inondation ou d'une tempête, chacun sait qui appeler, qui aider et où se mettre à l'abri.",
+      "chiffre": { "valeur": "2003", "legende": "la canicule qui fait près de 15 000 morts en France : la leçon à l'origine des registres de personnes vulnérables" },
+      "pourquoi": "Personne n'affronte seul une catastrophe. Les alertes nationales de 2027 trouvent, à l'échelle de la rue, des mains pour y répondre.",
+      "transmission": "Prendre des nouvelles d'un voisin est déjà un geste de sécurité civile.",
+      "approfondir": "Depuis la loi du 30 juin 2004, chaque mairie française tient un registre des personnes âgées ou isolées, qu'elle contacte pendant les fortes chaleurs. Ce geste simple, généralisé et relié aux alertes, devient une coutume mondiale.",
+      "sources": [
+        { "label": "CNIL, les registres communaux d'alerte et de protection des populations", "url": "https://www.cnil.fr/fr/les-registres-communaux-dalerte-et-de-protection-des-populations-en-cas-de-crise-exceptionnelle" }
+      ],
+      "visuel": { "fichier": "assets/visuels/entraide.webp", "disponible": false, "legende": "Des voisins s'organisent dans une cour d'immeuble.", "recherche": "Photo libre d'entraide de quartier, vérifier la licence", "credit": "À renseigner", "motif": "reseau" },
+      "forme": "anneaux", "matiere": "or",
+      "echos": ["alertes", "generations"],
+      "alt": "Trois anneaux dorés entrelacés qui tournent ensemble."
+    },
+
+    {
+      "id": "droits-nature", "salle": "agora", "annee": 2008,
+      "titre": "La nature devient sujet de droit",
+      "chapo": "Le 28 septembre 2008, les Équatoriens adoptent par référendum une Constitution qui reconnaît des droits à la nature, la « Pacha Mama » : le droit d'exister, de se maintenir et de se régénérer. C'est une première mondiale.",
+      "chiffre": { "valeur": "2017", "legende": "le fleuve Whanganui, en Nouvelle-Zélande, devient une personne juridique" },
+      "pourquoi": "Un fleuve, une forêt ou une lagune peuvent désormais être défendus en justice pour eux-mêmes, et non plus seulement comme propriété ou ressource des humains.",
+      "transmission": "Le cercle de ceux que nous jugeons dignes de respect peut s'élargir : il l'a toujours fait.",
+      "approfondir": "En 2017, une loi néo-zélandaise reconnaît le fleuve Whanganui comme une entité vivante et indivisible, au terme d'un long combat du peuple maori. En 2022, l'Espagne accorde à son tour une personnalité juridique à la lagune de la Mar Menor.",
+      "question": "Un fleuve peut-il avoir des droits ?",
+      "sources": [
+        { "label": "Constitution de l'Équateur, articles 71 à 74 (Constitute Project)", "url": "https://www.constituteproject.org/constitution/Ecuador_2021" },
+        { "label": "Nouvelle-Zélande, Te Awa Tupua (Whanganui River Claims Settlement) Act 2017", "url": "https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html" }
+      ],
+      "visuel": { "fichier": "assets/visuels/droits-nature.webp", "disponible": false, "legende": "Le fleuve Whanganui, sur l'île du Nord de la Nouvelle-Zélande.", "recherche": "Photo du fleuve Whanganui (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "riviere" },
+      "forme": "riviere", "matiere": "verre", "teinte": "#4F8FA8",
+      "echos": ["haute-mer", "trente-trente"],
+      "alt": "Un ruban de verre bleu qui serpente comme une rivière sur un disque de pierre."
+    },
+    {
+      "id": "generations", "salle": "agora", "annee": 2015, "cle": true,
+      "titre": "Une loi pour ceux qui ne sont pas encore nés",
+      "chapo": "En 2015, le pays de Galles adopte une loi sur le bien-être des générations futures. Chaque administration doit se demander comment ses décisions affecteront les personnes qui vivront dans des décennies, et un commissaire indépendant parle en leur nom.",
+      "chiffre": { "valeur": "7", "legende": "objectifs de bien-être que toute décision publique galloise doit servir" },
+      "pourquoi": "Les générations futures ne votent pas et ne manifestent pas. Leur donner une voix officielle change la façon de construire routes, écoles et politiques de santé.",
+      "transmission": "Nous sommes les ancêtres de quelqu'un : décider, c'est aussi transmettre.",
+      "approfondir": "En septembre 2024, au Sommet de l'avenir, les Nations unies adoptent une Déclaration sur les générations futures, nourrie notamment par l'expérience galloise.",
+      "question": "Que devons-nous à ceux qui ne sont pas encore nés ?",
+      "sources": [
+        { "label": "Well-being of Future Generations (Wales) Act 2015, legislation.gov.uk", "url": "https://www.legislation.gov.uk/anaw/2015/2/contents" },
+        { "label": "Nations unies, Sommet de l'avenir (2024)", "url": "https://www.un.org/en/summit-of-the-future" }
+      ],
+      "visuel": { "fichier": "assets/visuels/generations.webp", "disponible": false, "legende": "Le Senedd, parlement gallois, à Cardiff.", "recherche": "Photo du Senedd (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "citation", "donnees": { "texte": "Nous sommes les ancêtres de quelqu'un." } },
+      "forme": "sablier", "matiere": "laiton",
+      "echos": ["entraide", "neurodroits"],
+      "alt": "Un sablier de laiton et de verre dont le sable s'écoule vers le bas."
+    },
+    {
+      "id": "unesco-ia", "salle": "agora", "annee": 2021,
+      "titre": "Une éthique mondiale de l'intelligence artificielle",
+      "chapo": "Le 23 novembre 2021, les 193 États membres de l'UNESCO adoptent la première norme mondiale sur l'éthique de l'intelligence artificielle. Dignité humaine, transparence, équité et protection de l'environnement en sont les principes.",
+      "chiffre": { "valeur": "193", "legende": "États adoptent ensemble la Recommandation" },
+      "pourquoi": "Avant que l'IA ne transforme le quotidien, les pays s'accordent sur ce qu'elle ne doit pas servir à faire, par exemple la notation sociale ou la surveillance de masse.",
+      "transmission": "Une technique ne dit pas ce qu'il faut en faire : c'est à nous d'en décider, ensemble.",
+      "approfondir": "Cette recommandation inspire en partie le règlement européen sur l'intelligence artificielle, entré en vigueur le 1ᵉʳ août 2024, premier cadre juridique complet en la matière.",
+      "question": "Une machine peut-elle être juste ?",
+      "sources": [
+        { "label": "UNESCO, Recommandation sur l'éthique de l'intelligence artificielle", "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics" }
+      ],
+      "visuel": { "fichier": "assets/visuels/unesco-ia.webp", "disponible": false, "legende": "La Conférence générale de l'UNESCO, Paris, novembre 2021.", "recherche": "Photothèque UNESCO, vérifier les droits", "credit": "UNESCO", "motif": "citation", "donnees": { "texte": "Une technique ne dit pas ce qu'il faut en faire." } },
+      "forme": "balance", "matiere": "bronze",
+      "echos": ["alphafold", "neurodroits"],
+      "alt": "Une balance de bronze aux deux plateaux à l'équilibre."
+    },
+    {
+      "id": "neurodroits", "salle": "agora", "annee": 2032,
+      "titre": "La pensée, dernier sanctuaire",
+      "chapo": "En 2032, la liberté de pensée est protégée face aux technologies capables de lire l'activité du cerveau. Les données neuronales ne peuvent être ni collectées, ni vendues, ni utilisées sans un consentement libre et éclairé, où que l'on vive.",
+      "chiffre": { "valeur": "2021", "legende": "le Chili est le premier pays à protéger l'intégrité psychique face aux neurotechnologies dans sa Constitution" },
+      "pourquoi": "Les interfaces cerveau-machine rendent la parole à des personnes paralysées. Elles pourraient aussi exposer nos pensées les plus intimes. Le droit trace la limite.",
+      "transmission": "Il y a en nous un espace qui n'appartient qu'à nous : c'est la condition de toute liberté.",
+      "approfondir": "En novembre 2025, l'UNESCO adopte la première norme mondiale sur l'éthique des neurotechnologies. En 2023, la Cour suprême du Chili ordonne la suppression des données cérébrales d'un utilisateur collectées par un casque commercial.",
+      "question": "Nos pensées doivent-elles rester illisibles ?",
+      "sources": [
+        { "label": "ONU Info, l'UNESCO adopte une norme sur l'éthique des neurotechnologies (novembre 2025)", "url": "https://news.un.org/en/story/2025/11/1166277" }
+      ],
+      "visuel": { "fichier": "assets/visuels/neurodroits.webp", "disponible": false, "legende": "Électroencéphalogramme : l'activité électrique du cerveau.", "recherche": "Tracé EEG libre de droits (Wikimedia Commons), vérifier la licence", "credit": "À renseigner", "motif": "citation", "donnees": { "texte": "Il y a en nous un espace qui n'appartient qu'à nous." } },
+      "forme": "tete", "matiere": "pierre", "teinte": "#ECE8E0",
+      "echos": ["unesco-ia"],
+      "alt": "Une tête de marbre de profil, avec une petite lumière à l'intérieur."
+    },
+    {
+      "id": "lune", "salle": "agora", "annee": 2036,
+      "titre": "La Lune, bien commun de l'humanité",
+      "chapo": "En 2036, les nations présentes sur la Lune signent un accord qui en fait un espace partagé : les sites historiques, comme le lieu d'alunissage d'Apollo 11, sont protégés, les données scientifiques sont publiques et aucune nation ne peut s'approprier un territoire.",
+      "chiffre": { "valeur": "1967", "legende": "le Traité de l'espace interdit déjà toute appropriation nationale de la Lune" },
+      "pourquoi": "Au moment où l'on retourne s'y installer, la Lune aurait pu devenir un nouveau terrain de conquête. Elle devient un lieu où l'on apprend à partager avant d'exploiter.",
+      "transmission": "Ce qui n'appartient à personne peut appartenir à tous, à condition de le décider avant de le prendre.",
+      "approfondir": "Le Traité de l'espace de 1967 pose le principe de non-appropriation. Les accords Artemis, signés à partir de 2020 par des dizaines de pays, prévoient la préservation du patrimoine spatial et le partage des données scientifiques.",
+      "question": "Peut-on posséder un astre ?",
+      "sources": [
+        { "label": "UNOOSA, Traité sur l'espace extra-atmosphérique (1967)", "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/introouterspacetreaty.html" }
+      ],
+      "visuel": { "fichier": "assets/visuels/lune.webp", "disponible": false, "legende": "La Lune photographiée par l'équipage d'Artemis II, avril 2026.", "recherche": "Photothèque NASA (images NASA généralement domaine public)", "credit": "NASA", "motif": "orbite" },
+      "forme": "lune", "matiere": "pierre",
+      "echos": ["artemis2", "iss", "haute-mer"],
+      "alt": "Une Lune de pierre grise, avec un petit dôme posé à sa surface."
+    }
+  ]
+}

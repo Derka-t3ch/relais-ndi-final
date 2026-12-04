@@ -1,0 +1,271 @@
+/* =========================================================
+   RELAIS — Le Salon Souterrain (The Underground Vault)
+   Noirs profonds, laiton, ambre et néon. Une seule surimpression plein
+   écran ; la console reste légère pour laisser la place aux hologrammes.
+   ========================================================= */
+
+.salon {
+  --s-noir: #030202;
+  --s-laque: #0c0a08;
+  --s-or: #e2b45a;
+  --s-or-pale: #f6dca0;
+  --s-ivoire: #f4e8d0;
+  --s-ambre: #ffb347;
+  --s-cyan: #6fe6ff;
+  --s-rouge: #ff5a46;
+  --s-filet: rgba(226, 180, 90, .45);
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: var(--s-noir);
+  color: var(--s-ivoire);
+  font-family: var(--sans);
+  overflow: hidden;
+  color-scheme: dark;
+}
+body.salon-actif { overflow: hidden; }
+.salon :focus-visible { outline: 2px solid var(--s-or-pale); outline-offset: 2px; }
+
+/* ---------- La scène 3D ---------- */
+.salon-scene { position: absolute; inset: 0; }
+.salon-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.salon-voile { position: absolute; inset: 0; background: #000; pointer-events: none; transition: opacity 400ms linear; }
+.salon-chargement {
+  position: absolute; inset: 0; display: grid; place-items: center; margin: 0;
+  font-family: var(--mono); letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; color: var(--s-or);
+}
+
+/* ---------- La console : bandeau holographique en bas d'écran ---------- */
+.salon-console {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(980px, calc(100% - 24px));
+  padding: 10px 14px 8px;
+  background: linear-gradient(180deg, rgba(18, 13, 7, .78), rgba(5, 4, 3, .88));
+  border: 1px solid var(--s-filet);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 0 32px -8px rgba(255, 179, 71, .35), inset 0 1px 0 rgba(255, 220, 160, .12);
+  backdrop-filter: blur(6px);
+}
+.salon-console-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.salon-titre {
+  margin: 0; flex: 1; min-width: 0;
+  font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--s-or);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.salon-titre span { color: rgba(246, 220, 160, .6); font-weight: 400; }
+.salon-solde { margin: 0; font-family: var(--mono); font-size: .8rem; color: var(--s-or-pale); white-space: nowrap; }
+.salon-solde b { font-size: 1rem; color: #fff; }
+.salon-console-corps { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.salon-zone-mise, .salon-zone-cartes, .salon-zone-vues { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.salon-zone-vues { margin-left: auto; }
+.salon-etiquette { font-family: var(--mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--s-or); margin-right: 2px; }
+.salon-mise-valeur {
+  min-width: 2.2em; text-align: center; font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: #fff;
+  text-shadow: 0 0 10px rgba(255, 179, 71, .8);
+}
+
+.salon-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--s-filet);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--s-ivoire);
+  font: 500 .86rem/1.1 var(--sans);
+  cursor: pointer;
+  transition: background var(--duree, 200ms), border-color var(--duree, 200ms), box-shadow var(--duree, 200ms);
+}
+.salon-btn:hover:not(:disabled) { background: rgba(255, 179, 71, .14); border-color: var(--s-or); }
+.salon-btn:disabled { opacity: .4; cursor: default; }
+.salon-btn.rond { width: 40px; padding: 0; font-size: 1.2rem; font-weight: 700; }
+.salon-btn.primaire { background: linear-gradient(180deg, #e9bf68, #a8772c); border-color: #f6dca0; color: #120c05; font-weight: 700; }
+.salon-btn.primaire:hover:not(:disabled) { background: linear-gradient(180deg, #f6d080, #c08a34); box-shadow: 0 0 18px rgba(255, 179, 71, .55); }
+.salon-btn.carte b { font-family: var(--serif); font-size: 1.05rem; margin-right: 6px; }
+.salon-btn.carte:nth-child(2) b { color: var(--s-rouge); }
+.salon-btn.carte:not(:disabled) { border-color: var(--s-cyan); box-shadow: 0 0 14px -4px var(--s-cyan); }
+.salon-btn.vue { font-size: .78rem; min-height: 34px; padding: 4px 9px; }
+.salon-btn.vue[aria-pressed="true"] { border-color: var(--s-cyan); color: #fff; box-shadow: inset 0 -2px 0 var(--s-cyan); }
+.salon-btn.remonter { font-family: var(--mono); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+
+.salon-aide { margin: 8px 0 0; font-size: .72rem; color: rgba(244, 232, 208, .62); }
+.salon-aide kbd {
+  display: inline-block; min-width: 1.4em; padding: 0 4px; border: 1px solid rgba(226, 180, 90, .4); border-radius: 3px;
+  font: 600 .68rem/1.5 var(--mono); text-align: center; color: var(--s-or-pale);
+}
+
+/* Le journal de table : lu par les lecteurs d'écran ; visible seulement dans la vue texte */
+.salon:not(.salon-sans-3d):not(.salon-texte) .salon-journal {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* =========================================================
+   La vue en texte (repli sans WebGL, visite en texte seul)
+   ========================================================= */
+.salon:has(.salon-texte-scene) { overflow-y: auto; display: block; padding: 16px 16px 24px; }
+.salon:has(.salon-texte-scene) .salon-console { position: static; transform: none; width: auto; max-width: 980px; margin: 16px auto 0; }
+.salon-texte-scene {
+  max-width: 980px; margin: 0 auto;
+  padding: 18px;
+  border: 1px solid var(--s-filet);
+  border-radius: 6px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(120, 72, 22, .35), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(226, 180, 90, .05) 0 1px, transparent 1px 40px),
+    var(--s-laque);
+}
+.salon-sieges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.salon-siege {
+  position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: start;
+  padding: 10px; border: 1px solid rgba(226, 180, 90, .25); border-radius: 4px; background: rgba(0, 0, 0, .35);
+}
+.salon-portrait { width: 72px; height: 90px; object-fit: cover; border-radius: 2px; background: #110c07; }
+.salon-siege b { display: block; font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--s-or-pale); }
+.salon-siege small { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.35; color: rgba(244, 232, 208, .72); }
+.salon-pile { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: .78rem; color: #fff; }
+.salon-bulle {
+  grid-column: 1 / -1; margin: 4px 0 0; padding: 6px 9px; border-left: 2px solid var(--s-cyan);
+  background: rgba(111, 230, 255, .07); font-size: .86rem; font-style: italic;
+}
+.salon-siege.teinte-ambre .salon-bulle { border-color: var(--s-ambre); background: rgba(255, 179, 71, .07); }
+.salon-siege.teinte-rouge .salon-bulle { border-color: var(--s-rouge); background: rgba(255, 90, 70, .07); }
+
+/* Hologramme en CSS : lignes de balayage, liseré lumineux, léger scintillement */
+.salon-holo {
+  position: relative; margin: 18px auto; max-width: 640px; padding: 16px 20px; text-align: center;
+  color: #fff; border: 1px solid var(--s-ambre);
+  background: repeating-linear-gradient(0deg, rgba(255, 179, 71, .1) 0 2px, transparent 2px 5px), rgba(255, 179, 71, .06);
+  box-shadow: 0 0 24px -4px rgba(255, 179, 71, .55), inset 0 0 22px -6px rgba(255, 179, 71, .6);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  animation: salon-scintille 4s infinite steps(1);
+}
+.salon-holo.teinte-cyan { border-color: var(--s-cyan); background: repeating-linear-gradient(0deg, rgba(111, 230, 255, .1) 0 2px, transparent 2px 5px), rgba(111, 230, 255, .06); box-shadow: 0 0 24px -4px rgba(111, 230, 255, .55), inset 0 0 22px -6px rgba(111, 230, 255, .6); }
+.salon-holo.teinte-rouge { border-color: var(--s-rouge); background: repeating-linear-gradient(0deg, rgba(255, 90, 70, .1) 0 2px, transparent 2px 5px), rgba(255, 90, 70, .06); box-shadow: 0 0 24px -4px rgba(255, 90, 70, .55), inset 0 0 22px -6px rgba(255, 90, 70, .6); }
+.salon-holo-titre { margin: 0; font: 700 1.15rem/1.2 var(--mono); letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 0 12px currentColor; }
+.salon-holo-sous { margin: 6px 0 0; font-size: .92rem; color: rgba(255, 255, 255, .85); }
+@keyframes salon-scintille { 0%, 100% { opacity: 1; } 47% { opacity: .9; } 48% { opacity: 1; } 91% { opacity: .94; } }
+
+.salon-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.salon-carte {
+  display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 12px 14px; min-height: 140px;
+  border: 1px solid var(--s-cyan); border-radius: 4px; color: var(--s-ivoire); font: .92rem/1.45 var(--sans);
+  background: repeating-linear-gradient(0deg, rgba(111, 230, 255, .06) 0 2px, transparent 2px 6px), rgba(4, 18, 22, .8);
+  cursor: pointer;
+}
+.salon-carte:disabled { cursor: default; opacity: .9; }
+.salon-carte:hover:not(:disabled) { box-shadow: 0 0 18px -4px var(--s-cyan); }
+.salon-carte-tete { display: flex; align-items: center; gap: 8px; font: 600 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--s-cyan); }
+.salon-carte-tete b { font-family: var(--serif); font-size: 1.3rem; color: #fff; }
+.salon-carte-tete em { margin-left: auto; font-style: normal; }
+.salon-carte.choisie { border-color: var(--s-ambre); box-shadow: 0 0 0 1px var(--s-ambre), 0 0 18px -4px var(--s-ambre); }
+.salon-carte.faux { border-color: var(--s-rouge); background: repeating-linear-gradient(0deg, rgba(255, 90, 70, .07) 0 2px, transparent 2px 6px), rgba(30, 6, 4, .85); }
+.salon-carte.faux .salon-carte-tete { color: var(--s-rouge); }
+.salon-carte-verite { padding-top: 6px; border-top: 1px dashed rgba(255, 90, 70, .5); font-size: .86rem; }
+.salon-journal { list-style: none; max-width: 980px; margin: 12px auto 0; padding: 0; font-size: .84rem; color: rgba(244, 232, 208, .75); }
+.salon-journal li { padding: 3px 0; border-bottom: 1px solid rgba(226, 180, 90, .12); }
+.salon-journal b { color: var(--s-or-pale); font-weight: 600; }
+
+/* ---------- v2 : pari de la roue, coups tactiques, repères, règles, historique ---------- */
+.salon-zone-pari, .salon-zone-action, .salon-zone-tactique { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.salon-select, .salon-numero {
+  min-height: 34px; padding: 4px 8px; border: 1px solid var(--s-filet); border-radius: 3px;
+  background: rgba(0, 0, 0, .55); color: var(--s-ivoire); font: 500 .8rem/1.1 var(--sans);
+}
+.salon-numero { width: 4.2em; font-family: var(--mono); }
+.salon-select:disabled, .salon-numero:disabled { opacity: .45; }
+.salon-mise-valeur.petite { min-width: 1.6em; font-size: .95rem; }
+.salon-btn.rond.petit { width: 32px; min-height: 32px; font-size: 1rem; }
+.salon-btn.tactique:not(:disabled) { border-color: var(--s-rouge); box-shadow: 0 0 14px -4px var(--s-rouge); }
+.salon-btn.tactique:not(:disabled):hover { background: rgba(255, 90, 70, .14); }
+.salon-btn.carte.ecartee { text-decoration: line-through; opacity: .35; }
+.salon-btn.regles { font-size: .78rem; min-height: 34px; border-color: var(--s-cyan); }
+.salon-btn.regles[aria-expanded="true"] { box-shadow: inset 0 -2px 0 var(--s-cyan); }
+.salon-heist { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; color: var(--s-cyan); white-space: nowrap; }
+.salon-console-vues { margin-top: 8px; }
+.salon-zone-caps { margin-left: 0; }
+.salon-console-vues .salon-zone-vues:first-child { margin-left: 0; }
+.salon-console-vues .salon-zone-caps { margin-left: auto; }
+
+/* Les phases : chaque étape du tour de table montre ses commandes */
+.salon:not([data-phase="mise"]):not([data-phase="attente"]) .salon-zone-pari { display: none; }
+.salon:not([data-phase="choix"]) .salon-zone-tactique { display: none; }
+
+/* La boussole : la rose tourne avec la tête, la table est au nord */
+.salon-boussole { display: inline-flex; align-items: center; gap: 8px; margin-right: 4px; font: 500 .72rem/1 var(--mono); color: var(--s-or-pale); }
+.salon-rose {
+  position: relative; width: 28px; height: 28px; border: 1px solid var(--s-filet); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 179, 71, .18), transparent 70%);
+}
+.salon-rose::before { content: "T"; position: absolute; top: -2px; left: 50%; transform: translateX(-50%); font-size: .5rem; color: var(--s-or); }
+.salon-aiguille {
+  position: absolute; left: 50%; top: 50%; width: 2px; height: 11px; margin-left: -1px; margin-top: -11px;
+  background: var(--s-cyan); box-shadow: 0 0 6px var(--s-cyan); transform-origin: 50% 100%;
+  transform: rotate(var(--deg, 0deg)); transition: transform 120ms linear;
+}
+.salon-boussole-texte { min-width: 13em; }
+
+.salon-options { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px !important; }
+.salon-options label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.salon-options input { accent-color: var(--s-ambre); }
+.salon-aide p { margin: 0; }
+
+/* Le panneau des règles (vue texte ; doublure lisible par les lecteurs d'écran en 3D) */
+.salon-regles { text-align: left; max-width: 980px; }
+.salon-regles.visuellement-cache { position: absolute; margin: 0; padding: 0; border: 0; box-shadow: none; animation: none; }
+.salon-regles .salon-holo-titre { font-size: .95rem; }
+.salon-regles-liste { margin: 10px 0 0; padding-left: 1.4em; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; font-size: .9rem; line-height: 1.45; }
+.salon-regles-liste b { font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; color: var(--s-or-pale); }
+.salon-regles-croix {
+  position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%;
+  background: transparent; color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+
+/* L'historique des derniers coups : coin supérieur droit en 3D, sous la console en texte */
+.salon-histo {
+  position: absolute; top: 12px; right: 12px; width: min(300px, 46vw); padding: 8px 10px;
+  border: 1px solid var(--s-filet); border-radius: 4px; background: rgba(5, 4, 3, .72); backdrop-filter: blur(4px);
+  font-size: .76rem;
+}
+.salon-histo h3 { margin: 0 0 4px; font: 600 .66rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--s-or); }
+.salon-historique { list-style: none; margin: 0; padding: 0; }
+.salon-historique li { display: flex; gap: 6px; padding: 2px 0; border-bottom: 1px solid rgba(226, 180, 90, .12); }
+.salon-historique b { color: var(--s-or-pale); font-family: var(--mono); }
+.salon-histo-net { margin-left: auto; font-family: var(--mono); font-weight: 700; }
+.salon-historique li.gain .salon-histo-net { color: var(--s-cyan); }
+.salon-historique li.perte .salon-histo-net { color: var(--s-rouge); }
+.salon:has(.salon-texte-scene) .salon-histo { position: static; width: auto; max-width: 980px; margin: 12px auto 0; }
+.salon-carte.ecartee { opacity: .4; text-decoration: line-through; }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 720px) {
+  .salon-console { padding: 8px 10px; }
+  .salon-aide { display: none; }
+  .salon-zone-vues { margin-left: 0; }
+  .salon-btn.vue { flex: 1 1 40%; }
+  .salon-cartes { grid-template-columns: 1fr; }
+  .salon-regles-liste { grid-template-columns: 1fr; }
+  .salon-titre span { display: none; }
+  .salon-heist, .salon-boussole-texte { display: none; }
+  .salon-histo { top: 8px; right: 8px; width: 52vw; font-size: .68rem; }
+  .salon-console-vues .salon-zone-caps { margin-left: 0; }
+}
+
+/* ---------- Mouvement réduit : pas de scintillement, fondus brefs ---------- */
+html.calme .salon-holo { animation: none; }
+html.calme .salon-voile { transition-duration: 150ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  .salon-holo { animation: none; }
+}
+
+/* ---------- Contraste élevé ---------- */
+html.contraste .salon-console { background: #000; border-color: #ffd98a; }
+html.contraste .salon-btn { border-color: #ffd98a; }
+html.contraste .salon-aide { color: #fff; }
+
+/* Invitation dans la feuille de la Table de Casse */
+.salon-invite .coup-lien { background: linear-gradient(90deg, rgba(5, 4, 3, .95), rgba(40, 26, 10, .95)); }

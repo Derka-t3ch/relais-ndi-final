@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Relais · Musée des réussites humaines 2006 → 2046</title>
+  <meta name="description" content="Un voyageur revenu de 2046 transmet ses connaissances avant de les perdre : 41 réussites de l'humanité, de 2006 à 2046, dans un musée 3D à parcourir.">
+  <meta name="theme-color" content="#f6f3ee">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231e1d1b' stroke-width='3'/%3E%3Cpath d='M16 3a13 13 0 0 0 0 26z' fill='%231e1d1b'/%3E%3Crect x='15' y='1' width='2' height='30' fill='%23a33b20'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/polices/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/polices/newsreader-italique.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/polices/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/polices/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/interface.css">
+  <link rel="stylesheet" href="css/texte.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <link rel="stylesheet" href="css/casse.css">
+  <link rel="stylesheet" href="css/salon.css">
+  <!-- Three.js n'est téléchargé que si la visite 3D est choisie (import dynamique). -->
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="chargement">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== Scène 3D : décorative pour les lecteurs d'écran, tout son contenu existe aussi en texte ===== -->
+  <div class="scene" id="scene" hidden>
+    <canvas id="canvas3d" tabindex="0"
+      aria-label="Vue 3D du musée. Glissez pour regarder, cliquez le sol pour marcher, cliquez une œuvre pour l'examiner. Clavier : flèches ou Z Q S D pour marcher, Entrée pour examiner l'œuvre visée, N et B pour l'œuvre suivante ou précédente."></canvas>
+    <div class="bulle" id="bulle" hidden aria-hidden="true"></div>
+    <p class="indice" id="indice" aria-hidden="true"><span>Glisser</span> pour regarder · <span>Cliquer le sol</span> pour marcher · <span>Cliquer une œuvre</span> pour l'examiner</p>
+    <div class="voile" id="voile" aria-hidden="true"></div>
+    <div class="rideau" id="rideau" aria-hidden="true"><div class="rideau-plan"></div></div>
+  </div>
+
+  <!-- ===== Barre du haut ===== -->
+  <header class="hud" role="banner">
+    <a class="marque" href="#/hall" aria-label="Relais, retour au hall">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" width="30" height="30">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M16 3a13 13 0 0 0 0 26z" fill="currentColor"/>
+        <rect x="15.1" y="0.5" width="1.8" height="31" fill="var(--signal)"/>
+      </svg>
+      <span class="marque-texte"><span class="marque-nom">Relais</span><span class="marque-lieu" id="lieu">2006 → 2046</span></span>
+    </a>
+    <nav class="hud-actions" aria-label="Outils de visite">
+      <button type="button" class="progres" id="btn-carnet" aria-haspopup="dialog">
+        <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><circle cx="18" cy="18" r="15" class="progres-fond"/><circle cx="18" cy="18" r="15" class="progres-arc" id="progres-arc"/></svg>
+        <span class="progres-texte"><span class="progres-n" id="progres-n">0</span><span class="progres-sur" id="progres-sur">/ 41 transmis</span><span class="progres-rang" id="progres-rang">Au seuil</span></span>
+        <span class="visuellement-cache">: ouvrir le carnet de transmission</span>
+      </button>
+      <button type="button" class="jetons" id="btn-table" aria-haspopup="dialog" aria-label="Table de Casse : ouvrir la table">
+        <svg class="jeton" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" class="jeton-fond"/><circle cx="12" cy="12" r="9.5" class="jeton-crans"/><circle cx="12" cy="12" r="6" class="jeton-coeur"/></svg>
+        <span class="jetons-n" data-solde aria-hidden="true">11</span><span class="jetons-nom" aria-hidden="true">jetons</span>
+      </button>
+      <button type="button" id="btn-sons" class="sons" aria-pressed="false" aria-label="Sons de la table">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7.5l5 5M18 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Muet</span>
+      </button>
+      <button type="button" id="btn-guide" aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 4h14v9H8l-4 3v-3H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Guide</span></button>
+      <button type="button" id="btn-copilote" aria-haspopup="dialog" aria-keyshortcuts="I"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.6 7.8a2.4 2.4 0 1 1 3.3 2.2c-.6.3-.9.7-.9 1.3v.4M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>IA</span></button>
+      <button type="button" id="btn-plan" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M2 4l5-2 6 2 5-2v14l-5 2-6-2-5 2z M7 2v14 M13 4v14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Plan</span></button>
+      <button type="button" id="btn-ia" hidden aria-haspopup="dialog" aria-label="Visiter avec une IA (serveur MCP)" aria-keyshortcuts="M"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"></svg><span>MCP</span><i class="ia-point" aria-hidden="true"></i></button>
+      <button type="button" id="btn-menu" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.7"/></svg><span>Menu</span></button>
+    </nav>
+  </header>
+
+  <!-- ===== Musée en texte (source de vérité accessible ; affiché en mode texte) ===== -->
+  <main id="contenu" class="texte" tabindex="-1">
+    <noscript><p>Ce musée a besoin de JavaScript. Les contenus sont lisibles dans data/oeuvres.json.</p></noscript>
+    <p class="chargement-message">Ouverture du musée…</p>
+  </main>
+
+  <!-- ===== Panneau latéral unique : cartel d'œuvre, question de salle ou socle final ===== -->
+  <aside class="panneau" id="panneau" hidden tabindex="-1" aria-labelledby="panneau-titre"></aside>
+
+  <!-- ===== Le Voyageur (guide) : sous-titres, activable à tout moment ===== -->
+  <section class="guide" id="guide" hidden aria-label="Le Voyageur, guide de la visite">
+    <p class="guide-etape" id="guide-etape"></p>
+    <p class="guide-texte" id="guide-texte" aria-live="polite"></p>
+    <div class="guide-actions">
+      <button type="button" id="guide-prec" aria-label="Étape précédente">←</button>
+      <button type="button" id="guide-suiv" class="primaire">Suivant →</button>
+      <button type="button" id="guide-masquer">Masquer le guide</button>
+    </div>
+  </section>
+
+  <!-- ===== Minicarte ===== -->
+  <button type="button" class="minicarte" id="minicarte" hidden aria-label="Ouvrir le plan du musée">
+    <span class="minicarte-tete" aria-hidden="true"><span>Plan</span><span class="minicarte-lieu" id="minicarte-lieu"></span></span>
+    <canvas id="minicarte-canvas" width="264" height="460" aria-hidden="true"></canvas>
+  </button>
+
+  <div class="bandeau-salle" id="bandeau-salle" aria-hidden="true"></div>
+  <div class="jalons" id="jalons" aria-hidden="true"></div>
+  <p class="visuellement-cache" id="annonce" role="status" aria-live="polite"></p>
+  <p class="ia-activite" id="ia-activite" hidden aria-hidden="true"></p>
+  <div class="ia-flash" id="ia-flash" aria-hidden="true"></div>
+
+  <!-- ===== Assistant de visite : un hologramme qui apparaît à la demande ===== -->
+  <div class="holo-racine" id="assistant" hidden data-etat="absent" aria-busy="false">
+    <div class="holo" id="assistant-holo">
+      <canvas id="assistant-toile" aria-hidden="true"></canvas>
+      <button type="button" class="holo-cible" id="assistant-cible" aria-expanded="false" aria-controls="assistant-saisie" aria-label="Parler à l'assistant">
+        <span class="holo-invite" aria-hidden="true"><span class="sur-souris">Cliquez pour me parler</span><span class="sur-tactile">Touchez pour me parler</span></span>
+      </button>
+    </div>
+    <section class="holo-bulle" id="assistant-bulle" hidden aria-labelledby="assistant-titre">
+      <header class="holo-bulle-tete">
+        <h2 class="holo-bulle-titre" id="assistant-titre"><i aria-hidden="true"></i><span>Assistant · Relais</span></h2>
+        <div class="holo-bulle-nav" id="assistant-nav" role="group" aria-label="Échanges précédents" hidden>
+          <button type="button" class="holo-icone" id="assistant-prec" aria-label="Échange précédent">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="holo-position" id="assistant-position"></span>
+          <button type="button" class="holo-icone" id="assistant-suiv" aria-label="Échange suivant">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <button type="button" class="holo-icone" id="assistant-nouveau" title="Nouvelle conversation" aria-label="Nouvelle conversation">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5.6 2.8l.6 3.4 3.3-.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="holo-icone" id="assistant-masquer-bulle" title="Fermer la bulle (la conversation est conservée)" aria-label="Fermer la bulle, la conversation est conservée">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="holo-bulle-corps" id="assistant-corps" tabindex="0" aria-label="Échange avec l'assistant"></div>
+      <p class="holo-bulle-mode" id="assistant-mode">Musée Relais</p>
+      <i class="holo-bulle-queue" aria-hidden="true"></i>
+    </section>
+    <form class="holo-barre" id="assistant-saisie" hidden>
+      <span class="holo-barre-icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3.5l1.6 4.9 4.9 1.6-4.9 1.6L12 16.5l-1.6-4.9L5.5 10l4.9-1.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M18.5 15.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor"/></svg>
+      </span>
+      <label class="visuellement-cache" for="assistant-texte">Votre demande à l'assistant</label>
+      <textarea id="assistant-texte" rows="1" maxlength="500" placeholder="Posez une question ou demandez une action…" autocomplete="off" enterkeyhint="send"></textarea>
+      <button type="submit" class="holo-envoyer" id="assistant-envoyer" aria-label="Envoyer">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.5 11.6L19.5 4.8l-4.6 14.6-3.2-5.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.7 13.8l7.8-9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2.8 16.6h3.4M4.4 19.6h3.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".6"/></svg>
+      </button>
+      <button type="button" class="holo-icone holo-barre-fermer" id="assistant-fermer-barre" title="Fermer la barre de dialogue" aria-label="Fermer la barre de dialogue">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+  </div>
+  <button type="button" class="holo-projecteur" id="assistant-bouton" hidden aria-expanded="false" aria-controls="assistant" title="Afficher l'assistant">
+    <span class="holo-lentille" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="8.2" r="3.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.3 8h5.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5.6 18.3c.8-3.5 3.4-5.3 6.4-5.3s5.6 1.8 6.4 5.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 21.1h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1.4 2.2" opacity=".85"/></svg>
+    </span>
+    <span class="holo-projecteur-texte" aria-hidden="true">Assistant</span>
+    <i class="assistant-pastille" hidden></i>
+    <span class="visuellement-cache">Assistant holographique : l'afficher ou le masquer</span>
+  </button>
+
+  <!-- ===== Entrée du musée ===== -->
+  <section class="accueil" id="accueil" hidden aria-labelledby="accueil-titre">
+    <div class="accueil-carte">
+      <p class="accueil-sur">Musée des réussites humaines</p>
+      <h1 id="accueil-titre" tabindex="-1"><span class="accueil-nom">Relais</span><span class="accueil-dates">2006 <span class="fleche">→</span> 2046</span></h1>
+      <div class="accueil-message" id="accueil-message"></div>
+      <div class="accueil-choix">
+        <button type="button" class="choix primaire" id="btn-entrer-guide">
+          <span class="choix-titre">Entrer avec le Voyageur</span>
+          <span class="choix-sous">Visite guidée, une étape à la fois, sans chronomètre.</span>
+        </button>
+        <button type="button" class="choix" id="btn-entrer-libre">
+          <span class="choix-titre">Entrer librement</span>
+          <span class="choix-sous">Suivez le fil de laiton au sol, ou flânez. Le guide reste disponible.</span>
+        </button>
+      </div>
+      <div class="accueil-options">
+        <label class="interrupteur"><input type="checkbox" data-reglage="texteSeul"><span>Visite en texte seul (sans 3D, plus légère)</span></label>
+        <button type="button" class="lien" data-ouvre="menu">Réglages d'accessibilité</button>
+      </div>
+      <section class="accueil-ia" aria-labelledby="accueil-ia-titre">
+        <p class="accueil-defi-sur">Copilote IA du musée</p>
+        <h2 id="accueil-ia-titre" class="accueil-defi-titre">Perdu parmi 41 œuvres et 7 salles ? Demandez à l'IA.</h2>
+        <p class="accueil-defi-sous">Elle vous conseille une salle selon vos goûts, explique une œuvre en deux phrases et vous oriente. Elle répond uniquement à partir des cartels du musée, signale ce qui est imaginé, et continue de répondre même sans IA.</p>
+        <div class="accueil-ia-actions">
+          <button type="button" class="bouton primaire" id="btn-accueil-ia" aria-haspopup="dialog" aria-keyshortcuts="I">Poser une question à l'IA</button>
+          <a class="lien" href="defi%202/">Comment marche notre copilote ?</a>
+        </div>
+      </section>
+      <a class="accueil-defi" href="#/salon">
+        <span class="accueil-defi-sur">Dernier défi · The Underground Vault</span>
+        <span class="accueil-defi-titre">Le Salon Souterrain →</span>
+        <span class="accueil-defi-sous">Sous le musée, un casino clandestin Art Déco : démasquez la carte qui ment face à trois automates (touche U).</span>
+      </a>
+      <a class="accueil-defi" href="defi%203/">
+        <span class="accueil-defi-sur">Défi Decathlon</span>
+        <span class="accueil-defi-titre">Fiche produit Caméléon →</span>
+        <span class="accueil-defi-sous">Une fiche vélo ou chaussettes réécrite selon votre niveau et votre mode de lecture.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Feuilles (une seule ouverte à la fois) ===== -->
+  <dialog class="feuille feuille-plan" id="dlg-plan" aria-labelledby="plan-titre">
+    <div class="feuille-tete"><h2 id="plan-titre">Plan du musée</h2><button type="button" class="fermer" data-ferme aria-label="Fermer le plan">×</button></div>
+    <div class="plan-corps">
+      <canvas id="plan-canvas" width="460" height="760" aria-hidden="true"></canvas>
+      <div class="plan-liste" id="plan-liste"></div>
+    </div>
+  </dialog>
+
+  <dialog class="feuille feuille-carnet" id="dlg-carnet" aria-labelledby="carnet-titre">
+    <div class="feuille-tete"><h2 id="carnet-titre">Carnet de transmission</h2><button type="button" class="fermer" data-ferme aria-label="Fermer le carnet">×</button></div>
+    <div class="carnet-corps" id="carnet-corps"></div>
+  </dialog>
+
+  <!-- ===== Liaison avec une IA (serveur MCP) : code de la visite, fil des actions, demande d'accord ===== -->
+  <dialog class="feuille feuille-ia" id="dlg-ia" aria-labelledby="ia-titre">
+    <div class="feuille-tete"><h2 id="ia-titre">Visiter avec une IA</h2><button type="button" class="fermer" data-ferme aria-label="Fermer">×</button></div>
+    <div class="feuille-corps" id="ia-corps"></div>
+  </dialog>
+
+  <dialog class="feuille feuille-confirmer" id="dlg-ia-confirmer" aria-labelledby="ia-confirmer-titre" aria-describedby="ia-confirmer-corps">
+    <div class="feuille-tete"><h2 id="ia-confirmer-titre">Demande de votre IA</h2></div>
+    <div class="feuille-corps" id="ia-confirmer-corps"></div>
+  </dialog>
+
+  <dialog class="feuille feuille-table" id="dlg-table" aria-labelledby="table-titre">
+    <div class="feuille-tete"><h2 id="table-titre">Table de Casse</h2><button type="button" class="fermer" data-ferme aria-label="Fermer la Table de Casse">×</button></div>
+    <div class="table-corps" id="table-corps"></div>
+  </dialog>
+
+  <dialog class="feuille feuille-menu" id="dlg-menu" aria-labelledby="menu-titre">
+    <div class="feuille-tete"><h2 id="menu-titre">Menu</h2><button type="button" class="fermer" data-ferme aria-label="Fermer le menu">×</button></div>
+    <div class="menu-corps" id="menu-corps"></div>
+  </dialog>
+
+  <dialog class="feuille feuille-copilote" id="dlg-copilote" aria-labelledby="copilote-titre">
+    <div class="feuille-tete">
+      <h2 id="copilote-titre">IA du musée <span class="copilote-mode" id="copilote-mode">…</span></h2>
+      <button type="button" class="fermer" data-ferme aria-label="Fermer l'IA">×</button>
+    </div>
+    <div class="copilote-corps">
+      <p class="copilote-ici" id="copilote-ici"></p>
+      <ol class="copilote-fil" id="copilote-fil" aria-label="Conversation avec l'IA"></ol>
+      <p class="copilote-attente" id="copilote-attente" hidden>L'IA réfléchit…</p>
+      <div class="copilote-suggestions" id="copilote-suggestions" aria-label="Questions suggérées">
+        <button type="button" class="bouton" id="sugg-oeuvre" data-question="Explique-moi cette œuvre en deux phrases.">Expliquer cette œuvre</button>
+        <button type="button" class="bouton" id="sugg-debut" data-question="Par où commencer ?" hidden>Par où commencer ?</button>
+        <button type="button" class="bouton" data-question="Où en suis-je, et quel savoir voir ensuite ?">Où en suis-je ?</button>
+        <button type="button" class="bouton" data-question="Quelle est la meilleure salle pour moi ?">Quelle salle choisir ?</button>
+        <button type="button" class="bouton" data-question="Comment aller à la salle suivante ?">M'orienter</button>
+      </div>
+      <form class="copilote-form" id="copilote-form">
+        <label for="copilote-champ" class="visuellement-cache">Votre question à l'IA</label>
+        <textarea id="copilote-champ" autofocus rows="2" maxlength="600" placeholder="Une question sur une œuvre, une salle, votre parcours…"></textarea>
+        <button type="submit" class="bouton primaire" id="copilote-envoyer">Envoyer</button>
+      </form>
+      <p class="copilote-note">L'IA répond uniquement à partir des cartels du musée et peut se tromper. Les œuvres de 2027 à 2046 sont des prolongements imaginés par le musée. <a href="defi%202/">Comment marche notre copilote ?</a></p>
+    </div>
+  </dialog>
+</body>
+</html>

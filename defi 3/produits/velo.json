@@ -1,0 +1,30 @@
+{
+  "_exemple": "Fiche d'EXEMPLE pour tester la page. Remplacez-la par le fichier velo.json fourni par Decathlon pour le défi : mêmes champs, ou ajoutez les vôtres.",
+  "id": "velo",
+  "nom": "Vélo gravel Van Rysel",
+  "marque": "Van Rysel",
+  "categorie": "Vélo, gravel",
+  "type": "complexe",
+  "usage": "Routes, chemins blancs et pistes forestières, sorties à la journée ou en voyage léger",
+  "description": "Vélo gravel à cadre aluminium et fourche carbone, transmission mono-plateau et freins à disque hydrauliques.",
+  "caracteristiques": [
+    { "nom": "Cadre", "valeur": "Aluminium 6061, passage de roue jusqu'à 45 mm", "benefice": "Un cadre solide qui accepte de gros pneus pour rouler sur les chemins.", "theme": "polyvalence" },
+    { "nom": "Fourche", "valeur": "Carbone, pivot conique, axe traversant 12 x 100 mm", "benefice": "La fourche absorbe une partie des vibrations dans les mains.", "theme": "confort" },
+    { "nom": "Transmission", "valeur": "Mono-plateau 40 dents, cassette 11-42, 11 vitesses", "benefice": "Une seule manette pour changer de vitesse : plus simple, et assez de petits braquets pour les montées.", "theme": "performance" },
+    { "nom": "Freins", "valeur": "Disques hydrauliques, rotors 160 mm", "benefice": "Le vélo freine fort et bien, même sous la pluie, avec peu d'effort sur les leviers.", "theme": "securite" },
+    { "nom": "Pneus", "valeur": "700 x 40 mm, compatibles tubeless", "benefice": "Des pneus larges qui accrochent sur la terre et le gravier.", "theme": "polyvalence" },
+    { "nom": "Poids", "valeur": "10,4 kg en taille M", "benefice": "Assez léger pour le porter sur un escalier ou dans un train.", "theme": "performance" },
+    { "nom": "Fixations", "valeur": "Œillets pour garde-boue, porte-bagages et trois porte-bidons", "benefice": "On peut l'équiper pour aller au travail ou partir plusieurs jours.", "theme": "polyvalence" }
+  ],
+  "geometrie": null,
+  "avis": [
+    { "note": 5, "theme": "confort", "texte": "Rassurant dès la première sortie, les freins inspirent confiance sur les descentes de chemin." },
+    { "note": 4, "theme": "performance", "texte": "Cadre rigide, bon rendement en relance. Les roues d'origine sont un peu lourdes." },
+    { "note": 4, "theme": "polyvalence", "texte": "Je fais 30 km de vélotaf en semaine et du chemin le week-end, il fait les deux." },
+    { "note": 3, "theme": "durabilite", "texte": "Le jeu de direction a pris du jeu après 3000 km, réglé en atelier sans souci." }
+  ],
+  "entretien": "Révision conseillée tous les 2000 km ou une fois par an en atelier Decathlon : purge des freins, contrôle de la transmission et du jeu de direction.",
+  "lot": null,
+  "seconde_vie": "Pièces détachées disponibles en magasin ; reprise possible du vélo via l'offre Seconde Vie de Decathlon.",
+  "accessoires": ["Éclairage avant et arrière", "Casque de vélo", "Kit de réparation tubeless"]
+}

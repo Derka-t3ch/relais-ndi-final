@@ -1,0 +1,84 @@
+/* =========================================================
+   RELAIS — polices (V4 « Le Témoin »)
+   Hébergées avec le site (aucun service tiers), sous-ensemble latin, fichiers variables,
+   licence OFL (voir assets/polices/LICENCES.md). Environ 360 Ko, mis en cache.
+   - Bodoni Moda (Owen Earl) : l'inscription monumentale (enseigne, titres, grandes dates).
+   - Newsreader (Production Type) : la voix — cartels, guide, textes longs.
+   - Atkinson Hyperlegible Next (Braille Institute) : l'interface, les boutons, la navigation.
+   - Archivo (Omnibus-Type) : la signalétique dans la 3D (axes de largeur : voix des salles).
+   ========================================================= */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/polices/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/polices/newsreader-italique.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Archivo : un seul fichier, variable en graisse et en largeur */
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/polices/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+/* Le même fichier, déclaré à largeur fixe : la valeur demandée (100 %) est ramenée
+   dans la plage déclarée. Utile pour les toiles (canvas), qui n'ont pas de font-stretch partout. */
+@font-face {
+  font-family: "Archivo Large";
+  src: url("../assets/polices/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Etroit";
+  src: url("../assets/polices/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 72%;
+  font-display: swap;
+}
+
+/* Bodoni Moda (V4) : l'inscription monumentale. Variable en graisse et en taille optique :
+   le navigateur choisit le dessin de la taille d'affichage (font-optical-sizing: auto). */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../assets/polices/bodoni.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../assets/polices/bodoni-italique.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Atkinson Hyperlegible Next (Braille Institute, 2025) : l'interface et la navigation (V4).
+   Dessinée pour les personnes malvoyantes : chaque lettre se distingue de ses voisines (I l 1, O 0). */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/polices/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/polices/atkinson-next-italique.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "relais-ndi-v2",
+  "private": true,
+  "type": "module",
+  "description": "Relais, musée des réussites humaines 2006 → 2046 (Nuit de l'Info 2026). Site statique ; la dépendance ne sert qu'à la fonction serveur du croupier.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}

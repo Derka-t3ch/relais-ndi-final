@@ -1,0 +1,10 @@
+# Netlify : le site est statique (rien à compiler) ; seule la fonction du croupier est empaquetée.
+# Clé à définir dans Site configuration > Environment variables : ANTHROPIC_API_KEY
+# Sans clé, /api/croupier répond 503 et la Table de Casse joue avec son jeu préparé.
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

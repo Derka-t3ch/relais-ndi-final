@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Vault Not Found · Relais</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14432f">
+  <!-- Page autonome : servie par l'hébergeur (GitHub Pages, Netlify) à n'importe quelle profondeur,
+       elle ne dépend d'aucune feuille ni d'aucun script du site. -->
+  <style>
+    :root {
+      --feutre: #14432f; --feutre-clair: #1d5a41; --feutre-sombre: #0c2e21;
+      --or: #d8b56a; --or-pale: #ecd9a6; --ivoire: #f6f1e4; --smoking: #15161c; --rouge: #c8452a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      display: grid; place-items: center; min-height: 100vh; padding: 1.5rem;
+      background: radial-gradient(120% 80% at 50% -10%, var(--feutre-clair) 0%, var(--feutre) 45%, var(--feutre-sombre) 100%);
+      color: var(--ivoire); font: 1rem/1.5 var(--sans);
+    }
+    main { width: min(560px, 100%); padding: 2rem 1.6rem 1.8rem; border-radius: 8px; background: rgba(8, 30, 22, .55);
+      box-shadow: inset 0 0 0 1px rgba(216, 181, 106, .55), inset 0 0 0 6px var(--feutre-sombre), inset 0 0 0 7px rgba(216, 181, 106, .22); }
+    .marque { margin: 0 0 1rem; font: 600 .7rem/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--or); }
+    .code { margin: 0; font: 700 clamp(4.5rem, 22vw, 8rem)/.9 var(--serif); color: transparent; -webkit-text-stroke: 2px var(--or); letter-spacing: .04em; }
+    .cartes { display: flex; gap: .4rem; margin: .8rem 0 1rem; }
+    .cartes span { display: grid; place-items: center; width: 2.4rem; height: 3.3rem; border-radius: 5px; background: var(--ivoire); color: var(--smoking); font: 700 1.2rem var(--serif); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+    .cartes span:nth-child(2) { color: var(--rouge); transform: rotate(-4deg); }
+    .cartes span:nth-child(3) { transform: rotate(5deg); }
+    h1 { display: flex; flex-direction: column; margin: 0 0 .8rem; font: 600 2rem/1.1 var(--serif); color: var(--or-pale); }
+    h1 small { margin-top: .4rem; font: 600 .75rem var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #f0a48f; }
+    p { margin: 0 0 .8rem; }
+    .replique { font: italic 1.15rem/1.4 var(--serif); }
+    a.bouton { display: inline-flex; align-items: center; min-height: 44px; margin-top: .6rem; padding: 0 1.1rem; border-radius: 4px; background: var(--or); color: var(--smoking); font-weight: 700; text-decoration: none; }
+    a.bouton:hover { background: var(--ivoire); }
+    a:focus-visible { outline: 3px solid var(--ivoire); outline-offset: 3px; }
+    small.note { display: block; margin-top: 1.2rem; font-size: .75rem; color: rgba(246, 241, 228, .7); }
+    @media (prefers-reduced-motion: no-preference) {
+      .cartes span { animation: donne 520ms cubic-bezier(.2,.7,.2,1) backwards; }
+      .cartes span:nth-child(2) { animation-delay: 110ms; } .cartes span:nth-child(3) { animation-delay: 220ms; }
+      @keyframes donne { from { opacity: 0; transform: translate(40px, -26px) rotate(7deg); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="marque">Relais · Table de Casse</p>
+    <p class="code" aria-hidden="true">404</p>
+    <div class="cartes" aria-hidden="true"><span>♠</span><span>♥</span><span>♦</span></div>
+    <h1><span lang="en">Vault Not Found</span><small>Table fermée</small></h1>
+    <p class="replique">« Cette porte ne mène à aucune salle. Le coffre que vous cherchiez n'était qu'un décor. »</p>
+    <p>Le Voyageur, lui, n'a pas bougé : le musée et la Table de Casse vous attendent.</p>
+    <a class="bouton" id="retour" href="/">Retour au musée</a>
+    <small class="note">Erreur 404 : la page demandée n'existe pas.</small>
+  </main>
+  <script>
+    // Sur GitHub Pages, un site de projet vit sous /<dépôt>/ : on y renvoie plutôt qu'à la racine du domaine.
+    (function () {
+      var seg = location.pathname.split('/').filter(Boolean);
+      var base = /\.github\.io$/.test(location.hostname) && seg.length ? '/' + seg[0] + '/' : '/';
+      document.getElementById('retour').href = base + '#/hall';
+    })();
+  </script>
+</body>
+</html>

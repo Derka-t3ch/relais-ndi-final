@@ -1,0 +1,23 @@
+# Relais · déploiement Render (Blueprint) : le musée, son serveur MCP, son assistant
+# et les routes IA des défis 2 et 3, en un seul service Docker.
+# Render > New > Blueprint > choisir ce dépôt.
+services:
+  - type: web
+    name: relais-musee
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /sante
+    envVars:
+      # Jetons du serveur MCP : générés par Render (secrets), à retrouver dans l'onglet Environment
+      - key: RELAIS_JETON
+        generateValue: true
+      - key: RELAIS_JETON_LECTURE
+        generateValue: true
+      # Facultatif : sans clé, le copilote et l'assistant répondent hors ligne (cartels)
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: IA_LIMITE_MINUTE
+        value: "8"
+      - key: IA_LIMITE_JOUR
+        value: "500"

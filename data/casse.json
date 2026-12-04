@@ -1,0 +1,46 @@
+{
+  "_lisezmoi": "La Table de Casse : règles, répliques du Voyageur et cartes de plan de repli. Les jetons n'ont aucune valeur marchande et ne s'achètent pas. regles : depart (solde initial), savoir / cle / echo (gains des actions de visite), securite (gain d'une bonne réponse sans mise), miseMax, courtoisie (jeton offert quand le solde tombe à zéro), plans (prix des cartes a, b, w), joker (gain du Wildcard), onze (savoirs à authentifier pour le jalon). plans.<salle>.b : la mauvaise réponse écartée par le Plan B (indice dans quiz.choix, jamais la bonne) et son explication ; ces textes servent quand l'IA n'est pas joignable.",
+
+  "regles": {
+    "depart": 11,
+    "savoir": 1,
+    "cle": 2,
+    "echo": 1,
+    "securite": 1,
+    "miseMax": 3,
+    "courtoisie": 1,
+    "plans": { "a": 1, "b": 2, "w": 1 },
+    "joker": 3,
+    "onze": 11
+  },
+
+  "devise": "L'Oubli gagne toujours. Sauf si on a un plan.",
+
+  "repliques": {
+    "donne": [
+      "Ma mémoire flanche. Deux de ces cartes disent vrai, la troisième ment.",
+      "Je ne sais plus très bien. L'une de ces trois cartes est un souvenir abîmé.",
+      "Trois cartes, un bluff. Si vous le voyez, c'est que le savoir est passé."
+    ],
+    "gagne": [
+      "Bien vu. Ce savoir-là, l'Oubli ne l'aura pas.",
+      "Vous lisez mieux que moi dans mes propres cartes.",
+      "Démasqué. Le coffre vient de perdre une pièce."
+    ],
+    "perd": [
+      "Raté. La maison ramasse, mais la vérité reste sur la table.",
+      "L'Oubli marque un point. Relisez, puis redemandez des cartes.",
+      "Ce n'était pas celle-là. Voici ce que j'aurais dû dire."
+    ],
+    "courtoisie": "Plus un jeton ? La maison vous en offre un : ici, personne ne quitte la table."
+  },
+
+  "plans": {
+    "vivant": { "b": { "ecarte": 2, "texte": "Vingt-cinq ans mèneraient à 2037. Or ce traitement existe bien avant le seuil 2026 | 2027." } },
+    "cosmos": { "b": { "ecarte": 2, "texte": "Ces détecteurs ne captent aucune lumière : ils mesurent des frémissements de l'espace-temps." } },
+    "planete": { "b": { "ecarte": 1, "texte": "Le traité sur la haute mer protège la vie marine, pas la haute atmosphère." } },
+    "savoirs": { "b": { "ecarte": 2, "texte": "Marrakech parle de livres et de lecteurs, pas de monuments." } },
+    "dignite": { "b": { "ecarte": 2, "texte": "Aucun cartel de la salle ne parle de logement : cherchez un besoin plus vital encore." } },
+    "ensemble": { "b": { "ecarte": 1, "texte": "Quatre mois sous terre ? Le sauvetage est allé plus vite que cela." } }
+  }
+}

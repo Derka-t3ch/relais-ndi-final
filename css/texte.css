@@ -1,0 +1,161 @@
+/* =========================================================
+   RELAIS — visite en texte seul
+   Le même musée, sans 3D : lisible au lecteur d'écran, au clavier,
+   imprimable, et très léger.
+   ========================================================= */
+
+main.texte { display: none; }
+body.mode-texte main.texte { display: block; }
+body.mode-texte .scene, body.mode-texte .minicarte { display: none !important; }
+
+.chargement-message {
+  font-family: var(--mono);
+  font-size: var(--t-1);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+body.chargement main.texte { display: block; }
+
+.texte-col {
+  width: min(46rem, 100% - 2.5rem);
+  margin: 0 auto;
+  padding: 2rem 0 5rem;
+}
+.texte-col:focus, .t-oeuvre:focus { outline: none; }
+.t-oeuvre:focus-visible { outline: 2px solid var(--laiton); outline-offset: 6px; }
+
+.t-fil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .6rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: var(--t-0);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.t-fil li + li::before { content: "/"; margin-right: .6rem; color: var(--filet); }
+.t-fil a { color: var(--graphite); }
+.t-fil [aria-current] { color: var(--encre); font-weight: 700; }
+
+.t-entete { margin-bottom: 2.4rem; }
+.t-entete h1 { font-family: var(--display); font-weight: 500; letter-spacing: -.025em; font-size: clamp(2.8rem, 7vw, 4.4rem); line-height: .9; margin-bottom: .3rem; }
+.t-entete h1 .dates { display: block; font-family: var(--display); font-style: italic; font-size: 1.5rem; letter-spacing: .01em; margin-top: .5rem; font-weight: 400; }
+.t-entete h1 .dates b { color: var(--signal); }
+.t-voyageur { margin: 1.4rem 0; padding-left: 1rem; border-left: 1px solid var(--laiton); font-family: var(--serif); font-size: var(--t-3); }
+.t-voyageur p { margin-bottom: .5em; }
+.t-voyageur footer { font-family: var(--mono); font-size: var(--t-0); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); }
+.t-bilan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.4rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--filet);
+  border-radius: var(--r-2);
+  font-size: var(--t-1);
+}
+.t-bilan strong { font-family: var(--display); font-weight: 500; font-size: 1.9rem; }
+
+.t-pole { margin: 2rem 0; }
+.t-pole > h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--t-4);
+  border-bottom: 2px solid var(--encre);
+  padding-bottom: .35rem;
+}
+.t-pole > h2 small { font-family: var(--sans); font-size: var(--t-1); font-weight: 400; color: var(--graphite); }
+.t-salles { list-style: none; padding: 0; margin: 0; }
+.t-salles li { border-bottom: 1px solid var(--filet); }
+.t-salles a {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  gap: .3rem 1rem;
+  align-items: baseline;
+  padding: .85rem .2rem;
+  text-decoration: none;
+}
+.t-salles a:hover .t-nom { text-decoration: underline; }
+.t-num { font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: var(--laiton-fonce); }
+.t-nom { font-family: var(--serif); font-size: var(--t-3); font-weight: 600; }
+.t-nom small { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: var(--t-1); color: var(--graphite); }
+.t-compte { font-family: var(--mono); font-size: var(--t-0); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Page de salle */
+.t-salle-tete { margin-bottom: 2.2rem; padding-top: .4rem; border-top: 6px solid var(--accent); }
+.t-salle-tete .etiquette { margin: .8rem 0 .4rem; }
+.t-salle-tete h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-bottom: .2rem; }
+/* chaque salle garde sa voix typographique, comme sur ses murs en 3D */
+.t-salle-tete h1.titre-salle { font-size: calc(clamp(2.2rem, 5vw, 3rem) * var(--titre-echelle)); line-height: 1.08; }
+.t-question { font-family: var(--display); font-style: italic; font-size: 1.65rem; line-height: 1.3; margin: 0 0 1rem; color: var(--accent); }
+.t-intro { font-size: var(--t-3); line-height: 1.55; }
+.t-guide { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--encre); color: var(--chaux); border-radius: 0; border-top: 2px solid var(--laiton); font-family: var(--serif); }
+.t-guide .etiquette { color: #d8c39a; display: block; margin-bottom: .2rem; }
+
+.t-horizon {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 2.4rem 0 1rem;
+  font-family: var(--mono);
+  font-size: var(--t-0);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.t-horizon::after { content: ""; flex: 1; height: 1px; background: var(--laiton); }
+.t-horizon b { color: var(--encre); }
+
+.t-oeuvre {
+  margin: 0 0 2rem;
+  padding: 1.3rem 0 0;
+  border-top: 1px solid var(--encre);
+  scroll-margin-top: 5rem;
+}
+.t-oeuvre:target { box-shadow: -14px 0 0 -10px var(--signal); }
+.t-oeuvre-tete { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .3rem; }
+.t-annee { font-family: var(--display); font-size: 2.6rem; line-height: .9; font-weight: 500; letter-spacing: -.02em; color: var(--accent); }
+.t-oeuvre h2 { font-size: var(--t-4); }
+.t-oeuvre .cartel-chiffre { margin: 1rem 0; }
+.t-oeuvre .cartel-visuel { max-width: 30rem; }
+.t-oeuvre-pied { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
+.t-echos { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0; padding: 0; list-style: none; font-size: var(--t-1); }
+.t-echos a { display: inline-block; padding: .3rem .7rem; border: 1px solid var(--filet); border-radius: 0; text-decoration: none; }
+.t-echos a:hover { border-color: var(--encre); }
+
+.t-question-salle { margin: 3rem 0 2rem; padding: 1.3rem 1.3rem 1.1rem; border: 0; border-top: 3px solid var(--encre); border-bottom: 1px solid var(--encre); border-radius: 0; background: var(--calcaire); }
+.t-question-salle h2 { font-size: var(--t-3); font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+
+.t-suite { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--filet); }
+.t-suite a { display: flex; flex-direction: column; max-width: 48%; text-decoration: none; padding: .4rem 0; }
+.t-suite a span { font-family: var(--mono); font-size: var(--t-0); letter-spacing: .1em; text-transform: uppercase; color: var(--graphite); }
+.t-suite a b { font-family: var(--serif); font-size: var(--t-3); }
+.t-suite a:hover b { text-decoration: underline; }
+.t-suite a.suivant { margin-left: auto; text-align: right; }
+
+/* Frise (Nef du Temps) */
+.t-frise { list-style: none; margin: 1rem 0; padding: 0 0 0 1.4rem; border-left: 2px solid var(--laiton); }
+.t-frise li { position: relative; padding: .35rem 0; }
+.t-frise li::before { content: ""; position: absolute; left: -1.82rem; top: .85rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--chaux); border: 2px solid var(--laiton); }
+.t-frise li.recu::before { background: var(--laiton); }
+.t-frise li.seuil { padding: .9rem 0; font-family: var(--mono); font-size: var(--t-0); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); }
+.t-frise li.seuil::before { width: 1rem; height: 1rem; left: -1.98rem; top: .95rem; background: var(--signal); border-color: var(--signal); border-radius: 2px; transform: rotate(45deg); }
+.t-frise .an { font-family: var(--display); font-weight: 500; font-size: 1.1em; margin-right: .6rem; }
+.t-frise a { font-family: var(--serif); }
+.t-frise .ou { font-size: var(--t-0); color: var(--graphite); margin-left: .4rem; }
+
+@media print {
+  .hud, .t-oeuvre-pied, .t-question-salle, .t-suite { display: none !important; }
+  .texte-col { width: 100%; }
+}
+
+body.guide-ouvert .texte-col { padding-bottom: 14rem; }

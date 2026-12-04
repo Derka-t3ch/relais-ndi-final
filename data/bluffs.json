@@ -1,0 +1,297 @@
+{
+  "_lisezmoi": "Banque de la Table de Casse, relue par l'équipe. Pour chaque œuvre : vrais (affirmations exactes, tirées du cartel) et faux (bluffs du Voyageur, avec la vérité qui les corrige). Règles d'écriture : une seule phrase courte par carte ; un bluff ne modifie qu'un fait vérifiable dans le cartel ; un bluff ne contredit jamais une carte « vrais » de la même œuvre (sinon la main se résout sans rien savoir). L'IA, quand elle est joignable, n'écrit que des bluffs supplémentaires : les cartes vraies viennent toujours d'ici.",
+
+  "crispr": {
+    "vrais": ["La méthode est publiée dans la revue Science en juin 2012.", "Ses deux autrices reçoivent le prix Nobel de chimie 2020."],
+    "faux": [
+      { "texte": "Le premier traitement fondé sur CRISPR est autorisé dès 2016, quatre ans après la publication.", "verite": "Casgevy est autorisé en 2023, onze ans après la publication de 2012." },
+      { "texte": "CRISPR est à l'origine un système de défense des plantes contre les insectes.", "verite": "C'est d'abord un système de défense des bactéries contre les virus." }
+    ]
+  },
+  "arnm": {
+    "vrais": ["Le premier vaccin à ARN messager contre la Covid-19 est autorisé au Royaume-Uni le 2 décembre 2020.", "Katalin Karikó et Drew Weissman reçoivent le prix Nobel de médecine 2023."],
+    "faux": [
+      { "texte": "Le premier vaccin arrive cinq ans après la publication du génome du virus.", "verite": "Moins d'un an sépare la séquence du virus, en janvier 2020, du premier vaccin autorisé." },
+      { "texte": "L'ARN messager modifie durablement l'ADN de nos cellules.", "verite": "Il fait fabriquer brièvement à nos cellules une protéine du virus, que le système immunitaire apprend à reconnaître." }
+    ]
+  },
+  "alphafold": {
+    "vrais": ["Dès 2022, 200 millions de structures de protéines sont en accès libre.", "Prédire la forme d'une protéine à partir de sa chaîne d'acides aminés était un défi ouvert depuis cinquante ans."],
+    "faux": [
+      { "texte": "AlphaFold prédit la forme des protéines avec une précision très inférieure à celle de l'expérience.", "verite": "Sa précision est proche de celle de l'expérience." },
+      { "texte": "AlphaFold vaut à ses auteurs le prix Nobel de physique 2021.", "verite": "Prix Nobel de chimie 2024 : Demis Hassabis et John Jumper, avec David Baker." }
+    ]
+  },
+  "sida": {
+    "vrais": ["Le lénacapavir est approuvé aux États-Unis en juin 2025.", "Dans les essais publiés en 2024, plus de 99,9 % des personnes protégées sont restées séronégatives."],
+    "faux": [
+      { "texte": "Le lénacapavir se prend en comprimé, chaque jour.", "verite": "Il s'injecte deux fois par an : deux injections suffisent pour se protéger." },
+      { "texte": "Le lénacapavir est produit par un seul fabricant, sans licence pour les génériques.", "verite": "Il est aussi produit sous licence par des fabricants de génériques, pour les pays les plus touchés." }
+    ]
+  },
+  "vaccins-cancer": {
+    "vrais": ["Il reprend la technologie des vaccins à ARN contre la Covid-19.", "Dix mille patients l'ont reçu au Royaume-Uni en 2030."],
+    "faux": [
+      { "texte": "Le même vaccin, identique pour tous, est injecté à chaque patient.", "verite": "Il est conçu à partir de la tumeur de chacun : le traitement s'adapte à la personne." },
+      { "texte": "Le vaccin est administré à la place de la chirurgie.", "verite": "Il agit après la chirurgie, pour éviter les rechutes." }
+    ]
+  },
+  "xenogreffe": {
+    "vrais": ["En 2040, recevoir un rein de porc génétiquement adapté est devenu une greffe courante.", "Les organes sont modifiés avec CRISPR pour que le corps du receveur ne les rejette plus."],
+    "faux": [
+      { "texte": "La première greffe d'un rein de porc modifié chez un patient vivant a lieu à Paris, en 2019.", "verite": "Elle a lieu à Boston, le 16 mars 2024." },
+      { "texte": "Grâce à ces greffes, le don d'organes est devenu inutile.", "verite": "Le don d'organes reste irremplaçable : la science élargit les solutions, elle ne remplace pas la solidarité." }
+    ]
+  },
+
+  "ondes": {
+    "vrais": ["L'onde captée en 2015 a voyagé 1,3 milliard d'années avant d'atteindre la Terre.", "La première image d'un trou noir est dévoilée le 10 avril 2019."],
+    "faux": [
+      { "texte": "La découverte contredit une prédiction d'Einstein.", "verite": "Elle confirme une prédiction d'Einstein vieille d'un siècle." },
+      { "texte": "Les deux détecteurs LIGO se trouvent en Europe.", "verite": "Les deux détecteurs LIGO sont aux États-Unis." }
+    ]
+  },
+  "jwst": {
+    "vrais": ["Son miroir de 6,5 mètres compte 18 segments de béryllium recouverts d'or.", "Il est lancé par une fusée Ariane 5 depuis Kourou, le 25 décembre 2021."],
+    "faux": [
+      { "texte": "Le télescope James-Webb observe l'Univers en rayons X.", "verite": "Il observe en infrarouge." },
+      { "texte": "Le télescope est l'œuvre de la seule NASA.", "verite": "NASA, ESA et Agence spatiale canadienne : quatorze pays y ont travaillé." }
+    ]
+  },
+  "artemis2": {
+    "vrais": ["L'équipage s'éloigne à 406 771 km de la Terre : jamais des êtres humains n'étaient allés aussi loin.", "C'est le premier vol habité vers la Lune depuis Apollo 17, en 1972."],
+    "faux": [
+      { "texte": "L'équipage d'Artemis II se pose sur la Lune le 6 avril 2026.", "verite": "Artemis II fait le tour de la Lune, sans s'y poser." },
+      { "texte": "Les quatre membres de l'équipage sont américains.", "verite": "Jeremy Hansen est canadien : le premier non-Américain à voyager vers la Lune." }
+    ]
+  },
+  "elt": {
+    "vrais": ["Son miroir principal mesure 39 mètres.", "Il recueille environ treize fois plus de lumière que les plus grands télescopes optiques de 2020."],
+    "faux": [
+      { "texte": "Son miroir est coulé d'une seule pièce.", "verite": "Il est assemblé à partir de 798 segments hexagonaux." },
+      { "texte": "L'Extremely Large Telescope est installé à Hawaï.", "verite": "Il se dresse au sommet du Cerro Armazones, dans le désert d'Atacama, au Chili." }
+    ]
+  },
+  "dragonfly": {
+    "vrais": ["Dragonfly vole grâce à huit rotors.", "Titan est la plus grande lune de Saturne."],
+    "faux": [
+      { "texte": "Le voyage jusqu'à Titan dure six mois.", "verite": "Il dure six ans." },
+      { "texte": "Sur Titan, l'air est quatre fois moins dense que sur Terre.", "verite": "Il est environ quatre fois plus dense, et la gravité sept fois plus faible." }
+    ]
+  },
+  "lisa": {
+    "vrais": ["Chaque côté de l'antenne mesure 2,5 millions de kilomètres, plus de six fois la distance Terre-Lune.", "Elle s'envole sur une fusée Ariane 6."],
+    "faux": [
+      { "texte": "LISA capte les mêmes ondes que les détecteurs au sol, avec plus de précision.", "verite": "Elle capte des ondes que les détecteurs au sol ne peuvent pas entendre." },
+      { "texte": "Les satellites de LISA tournent autour de la Terre.", "verite": "Ils sont en orbite autour du Soleil." }
+    ]
+  },
+
+  "paris": {
+    "vrais": ["196 Parties adoptent l'accord le 12 décembre 2015, à la COP21.", "L'accord vise à contenir le réchauffement nettement en dessous de 2 °C."],
+    "faux": [
+      { "texte": "L'accord impose le même objectif chiffré à tous les pays.", "verite": "Chacun fixe ses propres objectifs et doit les rehausser tous les cinq ans." },
+      { "texte": "L'accord entre en vigueur dix ans après son adoption.", "verite": "Il entre en vigueur moins d'un an plus tard, le 4 novembre 2016." }
+    ]
+  },
+  "solaire": {
+    "vrais": ["En 2020, l'Agence internationale de l'énergie constate que le solaire offre, dans de nombreux pays, l'électricité la moins chère.", "Le solaire a longtemps été réservé aux satellites."],
+    "faux": [
+      { "texte": "La baisse des coûts vient d'une invention unique, faite en 2019.", "verite": "Une production à grande échelle et des milliers de petites améliorations ont fait la différence." },
+      { "texte": "Entre 2010 et 2020, le coût de l'électricité solaire baisse de 15 %.", "verite": "Il baisse de 85 %." }
+    ]
+  },
+  "haute-mer": {
+    "vrais": ["Les deux tiers de l'océan mondial se trouvent hors de toute juridiction nationale.", "Le traité entre en vigueur le 17 janvier 2026."],
+    "faux": [
+      { "texte": "Le traité ne protège que les eaux côtières de chaque pays.", "verite": "Il protège les eaux internationales, qui n'appartiennent à aucun pays." },
+      { "texte": "Dix ratifications ont suffi pour que le traité entre en vigueur.", "verite": "Il a été ratifié par plus de soixante États." }
+    ]
+  },
+  "trente-trente": {
+    "vrais": ["L'objectif est fixé en décembre 2022 par le Cadre mondial de Kunming-Montréal.", "Forêts, mangroves et récifs stockent du carbone et protègent les côtes."],
+    "faux": [
+      { "texte": "L'objectif ne concerne que les terres, pas les mers.", "verite": "30 % des terres et 30 % des mers." },
+      { "texte": "Les habitants sont tenus à l'écart des espaces protégés.", "verite": "Ces espaces sont gérés avec les peuples autochtones et les communautés locales." }
+    ]
+  },
+  "iter": {
+    "vrais": ["ITER est construit à Saint-Paul-lez-Durance, en Provence.", "Trente-cinq pays ont uni leurs moyens."],
+    "faux": [
+      { "texte": "ITER casse des atomes d'uranium, comme une centrale classique.", "verite": "Il fait fusionner du deutérium et du tritium, comme dans le Soleil." },
+      { "texte": "ITER vise 50 MW de fusion pour 500 MW injectés dans le plasma.", "verite": "C'est l'inverse : 500 MW visés pour 50 MW injectés, dix fois plus." }
+    ]
+  },
+  "ozone": {
+    "vrais": ["Environ 99 % des substances interdites qui détruisent l'ozone ont été éliminées.", "En 2016, l'amendement de Kigali étend le protocole aux HFC."],
+    "faux": [
+      { "texte": "La couche d'ozone se reconstitue d'abord au-dessus de l'Antarctique.", "verite": "L'Antarctique vient en dernier, vers 2066 : la majeure partie du globe retrouve son ozone vers 2040." },
+      { "texte": "Le traité qui la protège n'a été ratifié que par une trentaine de pays.", "verite": "En 2009, il devient le premier traité de l'histoire de l'ONU ratifié par tous les pays." }
+    ]
+  },
+
+  "marrakech": {
+    "vrais": ["Moins de 10 % des ouvrages publiés existaient en braille, en gros caractères ou en audio.", "Le traité entre en vigueur le 30 septembre 2016."],
+    "faux": [
+      { "texte": "Chaque adaptation d'un livre exige l'autorisation écrite des ayants droit.", "verite": "Le traité autorise l'adaptation et l'échange sans demander cette autorisation." },
+      { "texte": "Les livres adaptés ne peuvent pas franchir les frontières.", "verite": "La bibliothèque adaptée d'un pays peut servir les lecteurs d'un autre." }
+    ]
+  },
+  "malala": {
+    "vrais": ["Elle partage le prix avec l'Indien Kailash Satyarthi.", "Elle a été grièvement blessée en 2012 pour avoir défendu l'école des filles."],
+    "faux": [
+      { "texte": "Malala Yousafzai reçoit le prix Nobel de littérature.", "verite": "Elle reçoit le prix Nobel de la paix, le 10 octobre 2014." },
+      { "texte": "Elle a 25 ans quand elle reçoit le prix.", "verite": "Elle a 17 ans : la plus jeune lauréate de l'histoire du prix." }
+    ]
+  },
+  "notre-dame": {
+    "vrais": ["La cathédrale rouvre le 7 décembre 2024.", "Le chantier remet en lumière la taille des poutres à la hache."],
+    "faux": [
+      { "texte": "La flèche a été reconstruite en acier, dans un style contemporain.", "verite": "La charpente et la flèche ont été reconstruites à l'identique." },
+      { "texte": "L'incendie date de 2009 : le chantier a duré quinze ans.", "verite": "L'incendie a lieu le 15 avril 2019 : un peu plus de cinq ans de chantier." }
+    ]
+  },
+  "acces-ouvert": {
+    "vrais": ["Les données et les codes qui accompagnent les résultats sont partagés eux aussi.", "Un élève peut remonter aux sources d'une découverte sans abonnement coûteux."],
+    "faux": [
+      { "texte": "Les articles deviennent gratuits dix ans après leur publication.", "verite": "Ils sont lisibles gratuitement dès leur publication." },
+      { "texte": "L'accès libre s'impose à toute la recherche, y compris celle des entreprises privées.", "verite": "Il concerne la recherche financée par de l'argent public." }
+    ]
+  },
+  "langues": {
+    "vrais": ["Environ 7 000 langues sont parlées dans le monde.", "La Décennie internationale des langues autochtones est proclamée par l'ONU."],
+    "faux": [
+      { "texte": "Environ 5 % des langues du monde sont menacées.", "verite": "Environ 40 % des langues du monde sont menacées." },
+      { "texte": "Les outils numériques restent réservés à une dizaine de langues.", "verite": "Longtemps réservés à quelques langues, ils s'ouvrent à toutes." }
+    ]
+  },
+  "communs": {
+    "vrais": ["Chacun peut utiliser, traduire et améliorer les cours et les manuels.", "Enseignants et élèves les enrichissent ensemble, comme une encyclopédie vivante."],
+    "faux": [
+      { "texte": "Les cours ne circulent que dans un sens, du Nord vers le Sud.", "verite": "Un bon cours écrit à Dakar sert à Lyon, et inversement." },
+      { "texte": "Partager un savoir le divise : chacun en reçoit une part plus petite.", "verite": "Partager un savoir ne le divise pas : il grandit." }
+    ]
+  },
+
+  "crpd": {
+    "vrais": ["La Convention est adoptée par consensus le 13 décembre 2006.", "Elle a été négociée avec les associations de personnes handicapées elles-mêmes."],
+    "faux": [
+      { "texte": "Elle définit le handicap comme un problème médical individuel.", "verite": "Elle y voit le résultat d'obstacles que la société peut lever." },
+      { "texte": "Une personne sur cent vit avec un handicap important.", "verite": "Une sur six : 1,3 milliard de personnes (OMS, 2022)." }
+    ]
+  },
+  "eau": {
+    "vrais": ["La résolution est adoptée le 28 juillet 2010.", "Les États sont appelés à rendre l'eau accessible, sûre et abordable."],
+    "faux": [
+      { "texte": "Quarante et un États votent contre la résolution.", "verite": "Aucun ne vote contre : 122 voix pour et 41 abstentions." },
+      { "texte": "Le droit reconnu concerne l'eau potable, mais pas l'assainissement.", "verite": "Il couvre l'eau potable et l'assainissement." }
+    ]
+  },
+  "mortalite": {
+    "vrais": ["En 2022, 4,9 millions d'enfants meurent avant leur cinquième anniversaire.", "La mortalité des moins de 5 ans a baissé de 51 % depuis 2000."],
+    "faux": [
+      { "texte": "Ce progrès tient surtout à des technologies médicales de pointe, très coûteuses.", "verite": "Il tient à des solutions simples, déployées à grande échelle : vaccins, moustiquaires, réhydratation orale." },
+      { "texte": "C'est la troisième fois que ce nombre passe sous les 5 millions.", "verite": "C'est la première fois : le chiffre le plus bas jamais enregistré." }
+    ]
+  },
+  "accessibilite": {
+    "vrais": ["La période de transition de l'Acte européen sur l'accessibilité s'achève le 28 juin 2030.", "Sites, applications et billetteries doivent être utilisables au lecteur d'écran, au clavier ou à la voix."],
+    "faux": [
+      { "texte": "L'accessibilité reste une option que chaque éditeur peut écarter.", "verite": "Ce qui était une option devient la norme." },
+      { "texte": "Une interface accessible ne profite qu'aux personnes handicapées.", "verite": "Elle est plus claire pour tout le monde : personnes âgées, voyageurs, utilisateurs pressés." }
+    ]
+  },
+  "identite": {
+    "vrais": ["La cible 16.9 des Objectifs de développement durable vise une identité juridique pour tous.", "Sans acte de naissance, un enfant peut se voir refuser l'école ou les soins."],
+    "faux": [
+      { "texte": "L'enregistrement d'une naissance est payant, à la charge des familles.", "verite": "Les registres d'état civil sont gratuits et reliés aux maternités." },
+      { "texte": "Les naissances sont enregistrées à l'entrée à l'école, vers six ans.", "verite": "Chaque naissance est enregistrée dès les premiers jours." }
+    ]
+  },
+  "therapies": {
+    "vrais": ["Environ 75 % des enfants drépanocytaires naissent en Afrique subsaharienne.", "En 2023, Casgevy coûte plus de deux millions de dollars par patient."],
+    "faux": [
+      { "texte": "La thérapie de 2038 exige de prélever et de modifier les cellules en laboratoire.", "verite": "Plus besoin : l'outil de correction est délivré directement dans l'organisme." },
+      { "texte": "Le traitement demande une injection par mois, à vie.", "verite": "Une seule injection suffit." }
+    ]
+  },
+
+  "mineurs": {
+    "vrais": ["Les 33 mineurs sont enfermés à près de 700 mètres sous terre.", "Ils remontent un par un dans la capsule Fénix."],
+    "faux": [
+      { "texte": "Seuls 30 des 33 mineurs ont pu être sauvés.", "verite": "Ils remontent tous." },
+      { "texte": "Le Chili mène le sauvetage seul, sans aide étrangère.", "verite": "Des équipes de plusieurs pays coopèrent, dont la NASA, qui conseille sur la vie en isolement." }
+    ]
+  },
+  "tham-luang": {
+    "vrais": ["Douze jeunes footballeurs et leur entraîneur sont piégés par la montée des eaux.", "Ils sont retrouvés vivants par deux plongeurs britanniques, le 2 juillet."],
+    "faux": [
+      { "texte": "Le sauvetage n'a coûté la vie à aucun secouriste.", "verite": "Saman Kunan, ancien plongeur de la marine thaïlandaise, y perd la vie." },
+      { "texte": "L'évacuation des treize rescapés tient en une seule journée.", "verite": "Elle s'étale sur trois jours, du 8 au 10 juillet." }
+    ]
+  },
+  "pandemies": {
+    "vrais": ["L'Accord est adopté par consensus le 20 mai 2025.", "Il naît des leçons de la Covid-19, après trois ans de négociations."],
+    "faux": [
+      { "texte": "En commission, 124 États votent contre le texte.", "verite": "124 États votent pour, aucun contre." },
+      { "texte": "L'Accord laisse chaque pays garder ses vaccins pour lui.", "verite": "Les pays s'engagent à partager plus équitablement vaccins, traitements et tests." }
+    ]
+  },
+  "alertes": {
+    "vrais": ["Le message d'alerte arrive dans la langue de chaque habitant, avec les gestes à faire.", "Une tempête annoncée 24 heures à l'avance cause 30 % de dégâts en moins."],
+    "faux": [
+      { "texte": "Grâce aux alertes, les catastrophes naturelles ont disparu.", "verite": "Elles ne disparaissent pas, mais elles tuent beaucoup moins." },
+      { "texte": "Seuls les pays riches sont couverts par le système d'alerte.", "verite": "Chaque habitant de la planète est couvert : les pays les plus pauvres sont enfin équipés." }
+    ]
+  },
+  "iss": {
+    "vrais": ["Le 2 novembre 2030, la Station fête trente ans d'occupation humaine continue.", "Elle vole à 400 km au-dessus de nos têtes."],
+    "faux": [
+      { "texte": "La Station est construite et habitée par les seuls États-Unis.", "verite": "États-Unis, Russie, Europe, Japon et Canada l'ont construite et habitée ensemble." },
+      { "texte": "En 2030, sa mission est prolongée de trente ans.", "verite": "Elle achève sa mission et passe le relais à de nouvelles stations." }
+    ]
+  },
+  "entraide": {
+    "vrais": ["Lors d'une canicule ou d'une inondation, chacun sait qui appeler, qui aider et où se mettre à l'abri.", "Chaque quartier relie les alertes météo à un réseau d'entraide entre voisins."],
+    "faux": [
+      { "texte": "Les réseaux d'entraide remplacent les alertes nationales, devenues inutiles.", "verite": "Ils les prolongent : les alertes de 2027 trouvent, à l'échelle de la rue, des mains pour y répondre." },
+      { "texte": "La canicule à l'origine des registres de personnes vulnérables date de 1976.", "verite": "C'est la canicule de 2003, qui fait près de 15 000 morts en France." }
+    ]
+  },
+
+  "droits-nature": {
+    "vrais": ["Les Équatoriens adoptent cette Constitution par référendum, le 28 septembre 2008.", "En 2017, le fleuve Whanganui, en Nouvelle-Zélande, devient une personne juridique."],
+    "faux": [
+      { "texte": "C'est la troisième Constitution au monde à reconnaître des droits à la nature.", "verite": "C'est une première mondiale." },
+      { "texte": "Un fleuve ne peut être défendu en justice que comme la propriété de quelqu'un.", "verite": "Il peut désormais être défendu pour lui-même." }
+    ]
+  },
+  "generations": {
+    "vrais": ["La loi est adoptée par le pays de Galles en 2015.", "Un commissaire indépendant parle au nom des générations futures."],
+    "faux": [
+      { "texte": "La loi fixe douze objectifs de bien-être.", "verite": "Elle en fixe sept." },
+      { "texte": "La loi donne le droit de vote aux enfants.", "verite": "Les générations futures ne votent pas : c'est un commissaire qui porte leur voix." }
+    ]
+  },
+  "unesco-ia": {
+    "vrais": ["Les 193 États membres de l'UNESCO adoptent la Recommandation le 23 novembre 2021.", "La protection de l'environnement fait partie de ses principes."],
+    "faux": [
+      { "texte": "Le texte encourage la notation sociale des citoyens.", "verite": "Il l'écarte, comme la surveillance de masse." },
+      { "texte": "C'est la cinquième norme mondiale sur l'éthique de l'intelligence artificielle.", "verite": "C'est la première." }
+    ]
+  },
+  "neurodroits": {
+    "vrais": ["En 2021, le Chili est le premier pays à protéger l'intégrité psychique dans sa Constitution.", "Les interfaces cerveau-machine rendent la parole à des personnes paralysées."],
+    "faux": [
+      { "texte": "Les données neuronales peuvent être vendues, à condition d'être anonymes.", "verite": "Elles ne peuvent être ni collectées, ni vendues, ni utilisées sans un consentement libre et éclairé." },
+      { "texte": "La protection ne vaut que pour les citoyens européens.", "verite": "Elle vaut où que l'on vive." }
+    ]
+  },
+  "lune": {
+    "vrais": ["Les données scientifiques recueillies sur la Lune sont publiques.", "Le lieu d'alunissage d'Apollo 11 fait partie des sites protégés."],
+    "faux": [
+      { "texte": "Chaque nation devient propriétaire du terrain qui entoure sa base.", "verite": "Aucune nation ne peut s'approprier un territoire." },
+      { "texte": "L'accord est signé par tous les pays des Nations unies.", "verite": "Il est signé par les nations présentes sur la Lune." }
+    ]
+  }
+}

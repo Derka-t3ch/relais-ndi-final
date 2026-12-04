@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Description Produit Caméléon · défi 3 · Relais</title>
+  <meta name="description" content="Une fiche produit qui s'adapte au niveau du sportif et à son mode de lecture.">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="cameleon.css">
+  <script type="module" src="cameleon.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#fiche">Aller à la fiche</a>
+
+  <header class="cam-tete">
+    <a class="cam-retour" href="../#/hall">← Retour au musée Relais</a>
+    <h1>Description Produit Caméléon</h1>
+    <p class="cam-sous">Défi Decathlon, Nuit de l'Info 2026 : la même fiche, réécrite pour chaque sportif.</p>
+  </header>
+
+  <main class="cam-grille">
+    <form class="cam-reglages" id="reglages" aria-labelledby="reglages-titre">
+      <h2 id="reglages-titre">Votre profil</h2>
+
+      <label class="cam-champ">
+        <span>Produit</span>
+        <select id="produit">
+          <option value="chaussettes">Chaussettes de randonnée</option>
+          <option value="velo">Vélo gravel Van Rysel</option>
+        </select>
+      </label>
+
+      <fieldset class="cam-choix">
+        <legend>Votre niveau</legend>
+        <label><input type="radio" name="niveau" value="debutant" checked> Débutant</label>
+        <label><input type="radio" name="niveau" value="intermediaire"> Intermédiaire</label>
+        <label><input type="radio" name="niveau" value="expert"> Expert</label>
+      </fieldset>
+
+      <fieldset class="cam-choix">
+        <legend>Mode de lecture</legend>
+        <label><input type="radio" name="mode" value="standard" checked> Standard</label>
+        <label><input type="radio" name="mode" value="lecture_epuree"> Lecture épurée</label>
+        <label><input type="radio" name="mode" value="synthese_audio"> Synthèse audio</label>
+      </fieldset>
+
+      <p class="cam-moteur">Moteur : <strong id="moteur">…</strong></p>
+      <p class="cam-note" id="note-exemple" hidden></p>
+    </form>
+
+    <article class="cam-fiche" id="fiche" tabindex="-1" aria-live="polite" aria-busy="false">
+      <p class="cam-attente">Préparation de la fiche…</p>
+    </article>
+  </main>
+
+  <details class="cam-brut">
+    <summary>Voir les données brutes du produit (JSON)</summary>
+    <pre id="brut"></pre>
+  </details>
+</body>
+</html>

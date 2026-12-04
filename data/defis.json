@@ -1,0 +1,255 @@
+{
+  "_lisezmoi": "Équipe et défis relevés pour la Nuit de l'Info 2026. Chaque défi : nom, partenaire, responsable, criteres (texte + fait true/false), preuve (où le jury la trouve). Ils s'affichent dans Menu > À propos.",
+  "equipe": [
+    {
+      "nom": "Abdelkader Boutchiche"
+    },
+    {
+      "nom": "Joseph Simon"
+    },
+    {
+      "nom": "Sofian Loucif"
+    },
+    {
+      "nom": "Donovan Debohi"
+    },
+    {
+      "nom": "Eugene Anoumouvi"
+    }
+  ],
+  "defis": [
+    {
+      "id": "casse",
+      "nom": "Défi 1 · La Table de Casse",
+      "partenaire": "CGI",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Le bluff du Voyageur sous chaque cartel : trois cartes, une ment ; le démasquer authentifie le savoir",
+          "fait": true
+        },
+        {
+          "texte": "Le coup du pupitre : chances affichées avant de répondre, sécurité ou mise, cartes Plan A, Plan B et Wildcard",
+          "fait": true
+        },
+        {
+          "texte": "Jetons sans aucune valeur marchande et cotes équitables ; aucun argent réel",
+          "fait": true
+        },
+        {
+          "texte": "Feuille « Table de Casse » (touche T) : solde, rôle dans l'équipe, mode High Roller, les Onze, Heist Log",
+          "fait": true
+        },
+        {
+          "texte": "Croupier IA facultatif (fonction Netlify) avec banque de bluffs relue en repli ; page 404 « Vault Not Found »",
+          "fait": true
+        },
+        {
+          "texte": "Sons synthétiques coupés par défaut ; aucune information portée seulement par le son",
+          "fait": true
+        }
+      ],
+      "preuve": "Bouton des jetons (touche T), bloc « The Rusty Bluff » sous chaque cartel ; guide du jury : DEFI1_JURY_GUIDE.md ; tests : npm test."
+    },
+    {
+      "id": "copilote",
+      "nom": "Défi 2 · Le copilote IA du musée",
+      "partenaire": "Nuit de l'Info 2026",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Conseille une salle, explique une œuvre en deux phrases et oriente le visiteur",
+          "fait": true
+        },
+        {
+          "texte": "Répond uniquement à partir des cartels du musée et signale ce qui est imaginé (2027–2046)",
+          "fait": true
+        },
+        {
+          "texte": "Mode hors ligne : continue de répondre sans IA ni réseau",
+          "fait": true
+        },
+        {
+          "texte": "Clé d'API gardée sur le serveur, limites d'appels par visiteur et par jour",
+          "fait": true
+        },
+        {
+          "texte": "Accessible depuis l'accueil, le bouton « IA » et la touche I ; lien jury ?ia=question",
+          "fait": true
+        }
+      ],
+      "preuve": "Bouton « IA » (touche I), page « Comment marche notre copilote ? » (defi 2/) et page de test defi 2/tests.html."
+    },
+    {
+      "id": "cameleon",
+      "nom": "Défi Decathlon · La fiche produit Caméléon",
+      "partenaire": "Decathlon",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Une fiche produit (vélo ou chaussettes) réécrite selon le niveau : débutant, intermédiaire, expert",
+          "fait": true
+        },
+        {
+          "texte": "Trois modes de lecture : standard, épuré, synthèse audio",
+          "fait": true
+        },
+        {
+          "texte": "Réécriture par Claude quand une clé est configurée, fiches d'exemple sinon",
+          "fait": true
+        }
+      ],
+      "preuve": "Lien « Fiche produit Caméléon » sur l'accueil ou adresse defi 3/ ; prompt dans defi 3/PROMPT-CAMELEON.md."
+    },
+    {
+      "id": "mcp",
+      "nom": "Et si une IA pouvait utiliser votre site comme un vrai visiteur ?",
+      "partenaire": "Nuit de l'Info 2026",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Un serveur MCP branché sur le musée lui-même : même serveur, mêmes données, même page que le visiteur",
+          "fait": true
+        },
+        {
+          "texte": "20 outils : 4 pour consulter, 16 pour visiter en direct (se déplacer, voir, agir, guider)",
+          "fait": true
+        },
+        {
+          "texte": "L'IA voit ce que voit le visiteur (photo de la scène 3D) et lui parle en sous-titres ou à voix haute",
+          "fait": true
+        },
+        {
+          "texte": "Transport HTTP (Streamable HTTP) et relais stdio, en Python standard, sans aucune dépendance",
+          "fait": true
+        },
+        {
+          "texte": "Jetons complet et lecture seule, code de visite révocable, validation des entrées, limites de débit",
+          "fait": true
+        },
+        {
+          "texte": "Accord du visiteur d'un vrai clic avant toute action sensible ; textes des visiteurs balisés « non fiables »",
+          "fait": true
+        },
+        {
+          "texte": "Un assistant intégré au site (bouton en bas à droite) : il comprend une demande en français et déclenche la fonctionnalité, avec ou sans clé d'API",
+          "fait": true
+        },
+        {
+          "texte": "Serveur en ligne (Dockerfile fourni)",
+          "fait": false
+        }
+      ],
+      "preuve": "Bouton « MCP » en haut à droite (touche M), section « Serveur MCP » du README et docs/MCP.md ; tests : python3 -m unittest discover -s serveur/tests."
+    },
+    {
+      "id": "salon",
+      "nom": "Le Salon Souterrain · The Underground Vault",
+      "partenaire": "Nuit de l'Info 2026",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Un casino clandestin Art Déco en 3D sous le musée : descente en ascenseur, quatre angles de caméra (V, C, R, A)",
+          "fait": true
+        },
+        {
+          "texte": "Le bluff de la Table de Casse et la Roue du Sablier, avec les jetons du musée et une cote équitable",
+          "fait": true
+        },
+        {
+          "texte": "Trois automates aux personnalités distinctes (la Calculatrice, le Flambeur, le Miroir) et un croupier, AURUM-7",
+          "fait": true
+        },
+        {
+          "texte": "Consignes en hologrammes 3D, doublées pour les lecteurs d'écran ; jouable entièrement au clavier",
+          "fait": true
+        },
+        {
+          "texte": "Vue texte de repli sans WebGL ou en visite texte, mêmes règles ; mouvement réduit respecté",
+          "fait": true
+        }
+      ],
+      "preuve": "Touche U, adresse #/salon, lien « Le Salon Souterrain » sur l'accueil ou dans la visite en texte ; guide du jury § 1.5 ; tests : npm test."
+    },
+    {
+      "id": "accessibilite",
+      "nom": "Un musée ouvert à toutes et tous",
+      "partenaire": "Nuit de l'Info 2026",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Tout le parcours se fait au clavier, focus toujours visible",
+          "fait": true
+        },
+        {
+          "texte": "Visite complète en texte seul, sans 3D, pour les lecteurs d'écran",
+          "fait": true
+        },
+        {
+          "texte": "Texte agrandissable à 200 %, contraste élevé, animations réduites",
+          "fait": true
+        },
+        {
+          "texte": "Lecture à voix haute de chaque cartel",
+          "fait": true
+        },
+        {
+          "texte": "Test réel avec NVDA ou VoiceOver",
+          "fait": false
+        }
+      ],
+      "preuve": "Menu > Réglages, et le bouton « Écouter » de chaque cartel."
+    },
+    {
+      "id": "sobriete",
+      "nom": "Sobriété numérique",
+      "partenaire": "Nuit de l'Info 2026",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Aucun framework ni modèle 3D à charger ; polices hébergées avec le site, sans service tiers",
+          "fait": true
+        },
+        {
+          "texte": "Œuvres et textures construites à la demande, salle par salle",
+          "fait": true
+        },
+        {
+          "texte": "Résolution 3D adaptée automatiquement à la puissance de l'appareil",
+          "fait": true
+        },
+        {
+          "texte": "Rendu mis en pause quand l'onglet est caché",
+          "fait": true
+        }
+      ],
+      "preuve": "Menu > À propos affiche le poids transféré mesuré en direct."
+    },
+    {
+      "id": "narration",
+      "nom": "Expérience narrative et ludique",
+      "partenaire": "Nuit de l'Info 2026",
+      "responsable": "Toute l'équipe",
+      "criteres": [
+        {
+          "texte": "Un début (parvis), un parcours (fil de laiton), une fin (socle de l'Agora)",
+          "fait": true
+        },
+        {
+          "texte": "Guide activable, désactivable ou mis de côté à tout moment",
+          "fait": true
+        },
+        {
+          "texte": "Progression : savoirs, sceaux de salle, pièces maîtresses, rangs et jalons",
+          "fait": true
+        },
+        {
+          "texte": "Aucun chronomètre ni pénalité",
+          "fait": true
+        }
+      ],
+      "preuve": "Bouton « Guide », puis le carnet de transmission."
+    }
+  ],
+  "formation": "Licence informatique EDN"
+}
